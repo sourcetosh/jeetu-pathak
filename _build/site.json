@@ -1,0 +1,16 @@
+{
+  "_note": "One place for every price and reading. node _build/build.mjs writes assets/js/data.js from this and fills {{r.<key>.<field>}} in the pages. Prices are what /offerings/ on drjeetupathak.com shows visitors on 2026-12-19 (three price lists are live there; confirm with her).",
+  "socials": [
+    { "name": "Instagram", "url": "https://www.instagram.com/dr.jeetupathak/" },
+    { "name": "YouTube", "url": "https://www.youtube.com/channel/UCjB1LDwxznxpurfcK4Yg0Yg" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/drjeetupathak/" },
+    { "name": "Facebook", "url": "https://www.facebook.com/profile.php?id=61597322224159" },
+    { "name": "X", "url": "https://x.com/drjeetupathak" }
+  ],
+  "readings": {
+    "domain": { "name": "One Domain", "line": "One area of life. A complete perspective.", "len": "30 minutes", "mode": "Online", "notes": false, "price": "₹2,499", "houses": [2, 6, 10] },
+    "life": { "name": "Complete Life Reading", "line": "Your life as a whole, rather than one question.", "len": "60 minutes", "mode": "Online", "notes": true, "price": "₹5,100", "houses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+    "two": { "name": "The Relationship Map", "line": "Two people. Two charts. One relationship.", "len": "Two charts", "mode": "Online", "notes": true, "price": "₹11,000", "houses": [7], "two": true },
+    "guide": { "name": "Spiritual Guidance", "line": "Company through grief and difficult seasons.", "len": "Four sessions of 45 minutes", "mode": "Video or in person", "notes": false, "price": "₹10,000", "houses": [8, 12] }
+  }
+}

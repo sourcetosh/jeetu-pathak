@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Life Book · three front covers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+  /* A demo of three front covers. Two ways to look: all three side by side (the default), or one at a time (?c=…),
+     straight on, turned, or close. The book is the 3D one from assets/js/lifebook/book3d.js. */
+  :root { --ink: #4a1220; --cream: #f7f0e3; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 500 13px/1.4 Jost, system-ui, sans-serif; color: var(--ink); background: var(--cream); }
+  canvas { display: block; touch-action: pan-y; transition: opacity var(--fade, 400ms); }
+  button, .pill { font: inherit; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; color: inherit; padding: 9px 14px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 99px; background: color-mix(in srgb, currentColor 6%, transparent); cursor: pointer; text-decoration: none; }
+  #msg { position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); letter-spacing: .2em; text-transform: uppercase; font-size: 11px; opacity: .7; }
+
+  /* ---- all three */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; }
+  .three figure { position: relative; margin: 0; overflow: hidden; color: var(--ink); }
+  .three figure.dark { color: #f3e7d2; }
+  .three canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .three .top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: 20px 22px 0; display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; pointer-events: none; white-space: nowrap; }
+  .three figcaption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 18px 20px; text-align: center; }
+  .three h2 { margin: 0; font: 500 clamp(22px, 2.4vw, 30px)/1.1 "Cormorant Garamond", serif; }
+  .three p { margin: 4px 0 12px; font: italic 400 clamp(15px, 1.5vw, 18px)/1.2 "Cormorant Garamond", serif; opacity: .8; }
+  .three .pill { display: inline-block; }
+  @media (max-width: 760px) {
+    html, body { height: auto; }
+    .three { display: block; height: auto; }
+    .three figure { height: 92svh; min-height: 520px; }
+  }
+
+  /* ---- one at a time */
+  body.one { overflow: hidden; height: 100%; }
+  body.one.dark { --ink: #f3e7d2; }
+  .bg { position: fixed; inset: 0; opacity: 0; transition: opacity .9s; }
+  .bg.on { opacity: 1; }
+  .solo canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .cap { position: fixed; z-index: 2; left: 0; right: 0; top: 0; padding: 16px 22px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; pointer-events: none; }
+  .cap h1 { margin: 0; font: 500 clamp(22px, 3vw, 32px)/1.05 "Cormorant Garamond", serif; }
+  .cap h1 em { font-style: italic; opacity: .72; font-weight: 400; }
+  .cap p { margin: 5px 0 0; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .cap .no { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; white-space: nowrap; }
+  .ui { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 12px 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  .grp { display: flex; gap: 6px; }
+  .ui .on { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  body.dark .ui .on { color: #4a0f1c; }
+  body.bare .cap, body.bare .ui, body.bare .three .top, body.bare .three .pill { display: none; }
+  @media (max-width: 640px) { .cap { padding: 12px 16px 0; } .cap .no { display: none; } .cap p { font-size: 9.5px; letter-spacing: .1em; } .ui button, .ui .pill { padding: 8px 10px; font-size: 10px; letter-spacing: .08em; } .ui { gap: 6px 10px; } }
+</style>
+</head>
+<body>
+<div id="msg">Binding the books…</div>
+<script type="module">
+import { createBook, VIEWS } from '../assets/js/lifebook/book3d.js';
+import { EDITIONS } from '../assets/js/lifebook/editions.js';
+import { COVERS } from '../assets/js/lifebook/covers.js';
+
+// three ways to look at a cover: straight on, turned to show the spine, and close
+VIEWS.front = { pose: 'stand', yaw: 7, open: 0, az: 0, el: 4, fit: [238, 348], ty: 147, key: 26 };
+VIEWS.turned = { pose: 'stand', yaw: 33, open: 0, az: 0, el: 9, fit: [262, 356], ty: 146, key: 34 };
+VIEWS.close = { ...VIEWS.detail, fit: [128, 128] };
+const LOOKS = [['front', 'Front'], ['turned', 'Turned'], ['close', 'Close']];
+
+const q = new URLSearchParams(location.search), body = document.body, msg = document.getElementById('msg');
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const glow = ed => `radial-gradient(120% 90% at 50% 40%, ${ed.backdrop[0]}, ${ed.backdrop[1]})`;
+if (q.get('ui') === '0') body.classList.add('bare');
+const bare = body.classList.contains('bare');
+
+if (COVERS.includes(q.get('c'))) solo(q.get('c')); else together();
+
+// ---- all three, side by side (stacked on a phone)
+async function together() {
+  const main = el('main', 'three'); body.appendChild(main);
+  const figs = COVERS.map((k, i) => {
+    const ed = EDITIONS[k], f = el('figure', k === 'udaya' ? 'dark' : ''); f.style.background = glow(ed);
+    f.append(el('canvas'), el('div', 'top', `<span>${i ? '' : 'The Life Book'}</span><span>${ed.no} of III</span>`),
+      el('figcaption', '', `<h2>${ed.name}</h2><p>${ed.theme}</p><a class="pill" href="?c=${k}">Look closer</a>`));
+    main.appendChild(f); return f;
+  });
+  // the book stands between the top line and the caption, with air at its sides for its shadow
+  const stage = f => { const top = bare ? 10 : 56, bottom = bare ? 10 : f.querySelector('figcaption').offsetHeight + 4, side = f.clientWidth * .05; return { left: side * .8, top, width: f.clientWidth - side * 2, height: f.clientHeight - top - bottom }; };
+  const books = [];
+  for (const [i, k] of COVERS.entries()) {
+    const f = figs[i], book = await createBook({ canvas: f.querySelector('canvas'), edition: k, view: 'front', quality: +q.get('k') || 5, preload: [] });
+    book.setView(q.get('view') || 'front', stage(f), { instant: true }); books.push(book);
+    if (!i) msg.remove();
+  }
+  addEventListener('resize', () => setTimeout(() => books.forEach((b, i) => { b.resize(); b.setBox(stage(figs[i])); }), 260));
+  window.__books = books;
+}
+
+// ---- one cover, with its three looks
+async function solo(first) {
+  body.classList.add('one');
+  const wrap = el('div', 'solo'); body.appendChild(wrap);
+  const bgA = el('div', 'bg'), bgB = el('div', 'bg'), canvas = el('canvas');
+  const cap = el('header', 'cap', '<div><h1></h1><p></p></div><span class="no"></span>'), ui = el('nav', 'ui', '<div class="grp" id="covers"></div><div class="grp" id="views"></div>');
+  wrap.append(bgA, bgB, canvas, cap, ui);
+  let cur = first, view = VIEWS[q.get('view')] ? q.get('view') : 'front', flip = false;
+  function dress(k) {
+    const ed = EDITIONS[k], bg = flip ? bgA : bgB, old = flip ? bgB : bgA; flip = !flip;
+    bg.style.background = glow(ed); bg.classList.add('on'); old.classList.remove('on');
+    body.classList.toggle('dark', k === 'udaya');
+    cap.querySelector('h1').innerHTML = `${ed.name} <em>· ${ed.theme}</em>`; cap.querySelector('p').textContent = ed.made; cap.querySelector('.no').textContent = `Cover ${ed.no} of III`;
+  }
+  dress(cur);
+  const book = await createBook({ canvas, edition: cur, view, quality: +q.get('k') || undefined, preload: COVERS });
+  window.__book = book; msg.remove();
+  // the book stands between the caption and the buttons
+  const stage = () => { const top = bare ? 0 : cap.querySelector('p').getBoundingClientRect().bottom + 6, bottom = bare ? 0 : innerHeight - ui.getBoundingClientRect().top + 4; return { left: 0, top, width: innerWidth, height: innerHeight - top - bottom }; };
+  book.setView(view, stage(), { instant: true });
+  addEventListener('resize', () => setTimeout(() => book.setBox(stage()), 260));
+  const mk = (host, label, on, fn) => { const b = el('button', on ? 'on' : '', label); b.onclick = () => { fn(); [...host.children].forEach(x => x.classList.toggle('on', x === b)); }; host.appendChild(b); };
+  const covers = ui.querySelector('#covers'), views = ui.querySelector('#views');
+  COVERS.forEach(k => mk(covers, `${EDITIONS[k].no} · ${EDITIONS[k].name}`, k === cur, () => { cur = k; dress(k); book.setEdition(k); }));
+  LOOKS.forEach(([k, label]) => mk(views, label, k === view, () => { view = k; book.setView(k, stage()); }));
+  const all = el('a', 'pill', 'All three'); all.href = location.pathname; views.appendChild(all);
+}
+</script>
+</body>
+</html>

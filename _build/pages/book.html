@@ -1,0 +1,115 @@
+<!--{"title":"Book a reading · Dr Jeetu Pathak","desc":"Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, and your message is written for you, ready to send on WhatsApp or by email.","nav":"book","js":"page","lamp":true}-->
+<section class="slide slide--split slide--hero" data-scene="lamp" data-holdzone data-title="Book a reading" id="top">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Book a reading</p>
+    <h1 class="display" data-rise style="--d:1">Tell me a little. <em>I’ll take it from there.</em></h1>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="hero__sub" data-rise style="--d:2">Five short questions. Your message is written for you and opens in WhatsApp or your email, ready to send. Nothing is stored on this site.</p>
+    <div class="btns" data-rise style="--d:3">
+      <button class="btn btn--gold" type="button" data-next><span class="ember" aria-hidden="true"></span>Begin</button>
+      <a class="btn btn--ghost only-wide" href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">{{wa-icon}}Just ask a question</a>
+    </div>
+    <p class="only-phone hero__ask"><a class="link" href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Or just ask a question <span class="arr" aria-hidden="true">→</span></a></p>
+    <div class="lightme lightme--quiet unlit-only" aria-live="polite"><p class="lightme__ask" data-ask>Press and hold to light it</p><button class="lightme__key" type="button" data-lightkey>Hold Space or Enter to light the lamp</button></div>
+  </div>
+</section>
+
+<section class="slide slide--form" data-scene="night" data-title="Five questions" id="compose" data-keys>
+  <div class="slide__body">
+    <div class="wizard">
+      <form class="compose" data-compose novalidate>
+        <div class="step" data-step>
+          <p class="step__q">Which reading <em>are you drawn to?</em></p>
+          <fieldset class="field">
+            <legend class="sr-only">Which reading</legend>
+            <div class="pickr">
+              <label><input type="radio" name="r" value="domain"><b>{{r.domain.name}}</b><span>{{r.domain.len}} · {{r.domain.price}}</span></label>
+              <label><input type="radio" name="r" value="life"><b>{{r.life.name}}</b><span>{{r.life.len}} · notes · {{r.life.price}}</span></label>
+              <label><input type="radio" name="r" value="two"><b>{{r.two.name}}</b><span>Two charts · notes · {{r.two.price}}</span></label>
+              <label><input type="radio" name="r" value="guide"><b>{{r.guide.name}}</b><span>4 × 45 minutes · {{r.guide.price}}</span></label>
+              <label class="pickr__wide"><input type="radio" name="r" value="unsure" checked><b>Not sure yet</b><span>Tell me what is happening and I will suggest what fits</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="step" data-step hidden>
+          <p class="step__q">Who am I <em>speaking with?</em></p>
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" placeholder="As you would like me to call you"></label>
+          <label class="field"><span>What is it about <i>(optional)</i></span><select name="topic"><option value="">Choose one</option></select></label>
+        </div>
+        <div class="step" data-step hidden>
+          <p class="step__q">When and where <em>were you born?</em></p>
+          <div class="compose__row">
+            <label class="field"><span>Date of birth</span><input name="dob" type="date"></label>
+            <label class="field"><span>Time of birth</span><input name="tob" type="time"></label>
+            <label class="field"><span>Place of birth</span><input name="pob" placeholder="City, country" autocomplete="off"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="unsureTime"><span>I don’t know my exact birth time</span></label>
+        </div>
+        <div class="step" data-step data-only="two" hidden>
+          <p class="step__q">And the other <em>person’s birth?</em></p>
+          <div class="compose__two" hidden>
+            <div class="compose__row compose__row--two">
+              <label class="field"><span>Their name</span><input name="name2" autocomplete="off"></label>
+              <label class="field"><span>Date and time of birth</span><input name="dt2" placeholder="e.g. 14 March 1990, 6:40 am" autocomplete="off"></label>
+              <label class="field"><span>Place of birth</span><input name="pob2" placeholder="City, country" autocomplete="off"></label>
+            </div>
+          </div>
+        </div>
+        <div class="step" data-step hidden>
+          <p class="step__q">What would you like <em>to understand?</em></p>
+          <label class="field"><span>A few lines are enough <i>(optional)</i></span><textarea name="q" rows="5" placeholder="You can tell me more when we meet."></textarea></label>
+        </div>
+        <div class="step" data-step hidden>
+          <p class="step__q">Your message <em>is ready.</em></p>
+          <pre class="preview" data-preview aria-live="polite"></pre>
+          <div class="compose__send">
+            <button class="btn btn--gold" type="submit" data-send="wa">{{wa-icon}}Send on WhatsApp</button>
+            <a class="link" href="#" data-send="mail">Or send it by email <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+          <p class="compose__note">It goes from your own WhatsApp or email to {{phone}} / {{email}}, and nowhere else.</p>
+          <div class="sent" hidden role="status">
+            <p class="sent__h"><span class="ember" aria-hidden="true"></span>Press send, and I will reply personally to agree a time.</p>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy>Copy my message</button>
+          </div>
+        </div>
+        <div class="wizard__nav">
+          <button class="wizard__back" type="button" data-back hidden>← Back</button>
+          <span class="wizard__dots" aria-hidden="true"></span>
+          <button class="btn btn--gold btn--sm" type="button" data-fwd>Next</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="night" data-title="What happens next" id="next">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>What happens next</p>
+    <h2 class="h2" data-rise style="--d:1">From your message <em>to our meeting.</em></h2>
+  </div>
+  <div class="slide__body">
+    <ol class="steps steps--four">
+      <li data-rise><i>1</i><h3>I reply</h3><p>Personally, to suggest the reading that fits if you are unsure, and to agree a time.</p></li>
+      <li data-rise style="--d:1"><i>2</i><h3>You confirm</h3><p>UPI or bank transfer details are shared once the session is booked.</p></li>
+      <li data-rise style="--d:2"><i>3</i><h3>Your chart arrives</h3><p>A written summary of your chart reaches you 24 hours before we meet.</p></li>
+      <li data-rise style="--d:3"><i>4</i><h3>We meet</h3><p>Online, unhurried. A short follow-up call 20 to 45 days later.</p></li>
+    </ol>
+  </div>
+  <div class="slide__foot">
+    <p class="small" data-rise style="--d:4">Reschedule at no charge with at least 72 hours’ notice. Fees aren’t refundable once a session has taken place. Everything you share stays between us.</p>
+  </div>
+</section>
+
+<section class="slide slide--close" data-scene="road" data-holdzone data-title="Write to me" id="begin">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Or simply</p>
+    <h2 class="display" data-rise style="--d:1">Write to me <em>directly.</em></h2>
+    <p class="tale tale--sm" data-rise style="--d:2">When you are ready, I am here.</p>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="reach" data-rise style="--d:3"><a href="#" data-wa>WhatsApp {{phone}}</a><a href="mailto:{{email}}">{{email}}</a><a href="tel:{{tel}}">Call {{phone}}</a></p>
+  </div>
+</section>

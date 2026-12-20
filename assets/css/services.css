@@ -1,0 +1,264 @@
+/* ================================================================ READINGS AND SERVICES
+   The same night and gold as the rest of the site, set like a fine magazine instead of a brochure:
+   Fraunces at display sizes (light, tight, italic for the turn of each line), Instrument Sans for reading,
+   everything hung from the left margin, and a running folio (01, 02 …) on every slide.
+   Prices are set large and plainly, from the highest to the lowest.
+   The pictures are plates from a star atlas (plates.js), engraved in gold line, which ink themselves in when their
+   slide arrives: every line has pathLength 1 and draws its dash from nothing to whole. */
+.page-services {
+  --sv-d: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --sv-s: "Instrument Sans", "Jost", system-ui, sans-serif;
+}
+.page-services .slide { text-align: left; }
+.page-services .slide__head, .page-services .slide__foot, .page-services .slide__body { margin-left: 0; margin-right: auto; }
+.page-services .btns { justify-content: flex-start; }
+.page-services .btn { font-family: var(--sv-s); letter-spacing: .14em; }
+.page-services .link { font-family: var(--sv-s); }
+
+/* the folio: a number, a rule, a few words */
+.sv-folio { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font: 600 10.5px/1.3 var(--sv-s); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.sv-folio::before { content: attr(data-n); font: italic 300 17px/1 var(--sv-d); letter-spacing: 0; color: var(--gold-hi); }
+.sv-folio::after { content: ""; order: -0; width: 34px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.sv-folio { flex-wrap: nowrap; }
+.sv-folio::after { order: 0; }
+
+/* headlines */
+.sv-display, .sv-h { margin: 0; font-family: var(--sv-d); font-weight: 300; font-optical-sizing: auto; color: var(--ivory); text-wrap: balance; }
+.sv-display { font-size: clamp(44px, 7vw, 122px); line-height: .95; letter-spacing: -.028em; max-width: 12.5em; }
+.sv-h { font-size: clamp(36px, 5vw, 82px); line-height: .99; letter-spacing: -.024em; max-width: 14em; }
+.sv-h--offer { font-size: clamp(42px, 5.8vw, 96px); font-weight: 350; }
+.sv-display em, .sv-h em { font-style: italic; font-weight: 300; color: var(--gold-hi); letter-spacing: -.02em; }
+.sv-who { margin: 14px 0 0; max-width: 22em; font: italic 300 clamp(20px, 2.1vw, 29px)/1.3 var(--sv-d); color: var(--ivory-2); text-wrap: balance; }
+
+/* reading text */
+.sv-lede { margin: 0; max-width: 33em; font: 400 clamp(16.5px, 1.3vw, 19.5px)/1.62 var(--sv-s); color: var(--ivory-2); text-wrap: pretty; }
+.sv-p { margin: 0; max-width: 34em; font: 400 16.5px/1.7 var(--sv-s); color: var(--ivory-2); text-wrap: pretty; }
+.sv-small { margin: 0; font: 400 13.5px/1.6 var(--sv-s); color: var(--ivory-3); }
+.sv-proof { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font: 500 11px/1.4 var(--sv-s); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory-3); }
+.sv-proof span { font-size: 13px; letter-spacing: .18em; color: var(--gold-hi); }
+.sv--hero .btns { margin-top: 26px; }
+
+/* 02 · not for everyone */
+.sv-fit { display: grid; gap: 28px; max-width: 1080px; }
+.sv-fit h3 { margin: 0 0 14px; font: italic 300 clamp(22px, 2.2vw, 30px)/1.2 var(--sv-d); }
+.sv-fit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--gold-a); }
+.sv-fit li { position: relative; padding: 15px 0 15px 34px; border-bottom: 1px solid var(--gold-a); font: 400 clamp(16px, 1.35vw, 19px)/1.45 var(--sv-s); }
+.sv-fit__no h3 { color: var(--ivory-3); }
+.sv-fit__no li { color: var(--ivory-3); }
+.sv-fit__no li::before { content: ""; position: absolute; left: 4px; top: 50%; width: 14px; height: 1px; background: var(--ivory-3); transform: rotate(45deg); box-shadow: 0 0 0 0 transparent; }
+.sv-fit__no li::after { content: ""; position: absolute; left: 4px; top: 50%; width: 14px; height: 1px; background: var(--ivory-3); transform: rotate(-45deg); }
+.sv-fit__yes h3 { color: var(--gold-hi); }
+.sv-fit__yes li { color: var(--ivory); }
+.sv-fit__yes li::before { content: "✦"; position: absolute; left: 3px; top: 15px; font-size: 13px; line-height: 1.45rem; color: var(--gold-hi); text-shadow: 0 0 12px rgba(241, 216, 150, .6); }
+
+/* 03 · why me: the figures */
+.sv-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin: 28px 0 0; padding: 22px 0 0; border-top: 1px solid var(--gold-a); }
+.sv-figs div { display: grid; gap: 6px; align-content: start; }
+.sv-figs dt { font: 300 clamp(44px, 4.4vw, 70px)/.9 var(--sv-d); letter-spacing: -.03em; color: var(--gold-hi); }
+.sv-figs .sv-figs__stars { font-size: clamp(17px, 1.5vw, 22px); letter-spacing: .12em; line-height: clamp(40px, 4vw, 63px); }
+.sv-figs dd { margin: 0; max-width: 15em; font: 400 13.5px/1.45 var(--sv-s); color: var(--ivory-3); }
+
+/* 04 · the menu, highest first */
+.sv-menu { list-style: none; margin: 0; padding: 0; max-width: 1120px; border-top: 1px solid var(--gold-a); }
+.sv-menu li { border-bottom: 1px solid var(--gold-a); }
+.sv-menu a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "sig name price" "sig desc desc"; align-items: baseline; gap: 4px 16px; padding: 16px 4px; color: inherit; text-decoration: none; transition: background .6s var(--ease), padding .6s var(--ease); }
+.sv-menu b { grid-area: name; font: 400 clamp(23px, 2.5vw, 38px)/1.1 var(--sv-d); letter-spacing: -.015em; color: var(--ivory); transition: color .4s; }
+.sv-menu__d { grid-area: desc; font: 400 14px/1.45 var(--sv-s); color: var(--ivory-3); }
+.sv-menu small { display: inline-block; margin-left: 8px; padding: 3px 9px; border: 1px solid var(--gold-b); border-radius: 99px; font: 600 9.5px/1.3 var(--sv-s); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); vertical-align: 2px; }
+.sv-menu i { display: none; }
+.sv-menu em { grid-area: price; font: 300 clamp(24px, 2.6vw, 40px)/1 var(--sv-d); font-style: normal; letter-spacing: -.02em; color: var(--gold-hi); white-space: nowrap; }
+.sv-menu li:first-child em { font: italic 300 clamp(17px, 1.6vw, 24px)/1 var(--sv-d); color: var(--ivory-2); }
+.sv-menu a:hover { background: linear-gradient(90deg, rgba(214, 178, 107, .08), transparent 70%); padding-left: 14px; }
+.sv-menu a:hover b { color: var(--gold-hi); }
+.sv--menu .slide__foot { margin-top: 6px; }
+
+/* ---- the plates. A plate takes its slide's picture box and fits its square (or the astrolabe's taller shape)
+   inside it, measured with container units, so the box is never pushed taller by what it holds */
+.pl { --pl-1: #e8ca88; --pl-2: rgba(232, 202, 136, .5); --pl-3: #fff2c9;
+  grid-area: stage; position: relative; margin: 0; min-width: 0; min-height: clamp(220px, 34vh, 520px); container-type: size; display: grid; place-items: center; }
+.pl__box { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; }
+.pl__box--astro { width: min(100cqw, 100cqh * .9375); aspect-ratio: 600 / 640; }
+.pl__box--cameo { width: min(100cqw, 100cqh * .7407); aspect-ratio: 400 / 540; }
+.pl__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgba(241, 216, 150, .26)); }
+/* the rete turns over the plate on its own layer, so turning it costs nothing */
+.pl__rete { inset: auto; left: 20%; top: 26.5625%; width: 60%; height: 56.25%; animation: plturn 320s linear infinite; animation-play-state: paused; will-change: transform; }
+.is-active .pl__rete { animation-play-state: running; }
+@keyframes plturn { to { transform: rotate(-360deg); } }
+/* the lines, by weight; each draws itself in, one group after another (--i) */
+.pl-b, .pl-l, .pl-h, .pl-t { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1.002;
+  transition: stroke-dashoffset var(--ink, 2.6s) cubic-bezier(.45, .05, .2, 1) calc(.25s + var(--i, 0) * .32s); }
+.pl-b { stroke: var(--pl-1); stroke-width: calc(var(--u, 1) * 1.7px); }
+.pl-l { stroke: var(--pl-1); stroke-width: calc(var(--u, 1) * 1.05px); }
+.pl-h { stroke: var(--pl-2); stroke-width: calc(var(--u, 1) * .75px); }
+.pl-t { stroke: var(--pl-2); stroke-width: calc(var(--u, 1) * .7px); stroke-linecap: butt; --ink: 3.4s; }
+.was-active .pl-b, .was-active .pl-l, .was-active .pl-h, .was-active .pl-t { stroke-dashoffset: 0; }
+/* what fades in instead: stars, words, shading, the dotted paths */
+.pl-fill, .pl-fade, .pl-st, .pl-txt, .pl-d, .pl-leaf { opacity: 0; transition: opacity 1.8s ease calc(.7s + var(--i, 0) * .32s); }
+.was-active .pl-fill, .was-active .pl-fade, .was-active .pl-st, .was-active .pl-txt, .was-active .pl-d, .was-active .pl-leaf { opacity: 1; }
+.pl-st path { fill: var(--pl-3); }
+.pl-core { fill: #fff; }
+.pl-sp { fill: var(--pl-1); }
+.pl-leaf { fill: var(--pl-1); }
+.pl-hatch { fill: none; stroke: var(--pl-1); stroke-width: .75; stroke-opacity: .6; }
+.pl-hx { stroke: none; }
+.pl-d { fill: none; stroke: var(--pl-1); stroke-width: calc(var(--u, 1) * 1.5px); stroke-linecap: round; stroke-dasharray: 0 calc(var(--u, 1) * 6.5px); }
+.pl-glass { fill: rgba(6, 9, 18, .93); }
+.pl-w { fill: var(--gold); font: 500 11px var(--sv-s); letter-spacing: .14em; }
+.pl-w--n { font: italic 400 12px var(--sv-d); letter-spacing: 0; fill: var(--gold-hi); }
+.pl-w--sm { font: 400 13px var(--sv-d); letter-spacing: .04em; fill: rgba(239, 232, 218, .55); }
+.pl-w--name { font: 500 14px var(--sv-s); letter-spacing: .32em; fill: var(--gold-hi); }
+@media (prefers-reduced-motion: reduce) {
+  .pl-b, .pl-l, .pl-h, .pl-t { transition: none; stroke-dashoffset: 0; }
+  .pl-fill, .pl-fade, .pl-st, .pl-txt, .pl-d, .pl-leaf { transition: none; opacity: 1; }
+  .pl__rete { animation: none; }
+}
+
+/* 03 · her portrait, a lit oval in an engraved frame */
+.sv-cameo { position: absolute; left: 9%; top: 4.815%; width: 82%; height: 79.26%; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 80% 70% at 50% 34%, #fff8ea, #f3e5c6 58%, #dcc59a 100%); box-shadow: inset 0 0 0 1px rgba(214, 178, 107, .5), inset 0 -30px 60px rgba(120, 82, 28, .28), 0 0 70px rgba(241, 216, 150, .16);
+  opacity: 0; transform: scale(.975); transition: opacity 1.8s ease .5s, transform 2.4s var(--ease) .5s; }
+.was-active .sv-cameo { opacity: 1; transform: none; }
+.sv-cameo img { position: absolute; left: 50%; bottom: -2%; width: 112%; height: auto; max-width: none; transform: translateX(-50%); mix-blend-mode: multiply; }
+
+/* the small marks in the menu */
+.sv-sig { grid-area: sig; display: block; width: 40px; height: 40px; align-self: center; }
+.sv-sig svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.sv-sig .s { fill: var(--gold-hi); stroke: none; }
+.sv-menu a:hover .sv-sig svg { stroke: var(--gold-hi); }
+.sv-note { margin: 10px 0 0; max-width: 32em; font: 400 12.5px/1.5 var(--sv-s); color: var(--ivory-3); }
+.sv-narrow { display: none; }
+
+/* 06–09 · one reading each */
+.sv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; max-width: 32em; }
+.sv-list li { position: relative; padding-left: 22px; font: 400 15.5px/1.5 var(--sv-s); color: var(--ivory-2); }
+.sv-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--gold-hi); }
+.sv-why { margin: 18px 0 0; max-width: 30em; padding-left: 16px; border-left: 1px solid var(--gold-b); font: italic 300 clamp(16px, 1.3vw, 19px)/1.5 var(--sv-d); color: var(--ivory-2); }
+.sv-buy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--gold-a); }
+.sv-price { margin: 0; display: grid; gap: 8px; font: 300 clamp(50px, 6vw, 96px)/.86 var(--sv-d); letter-spacing: -.035em; color: var(--gold-hi); text-shadow: 0 0 40px rgba(241, 216, 150, .18); }
+.sv-price small { max-width: 17em; font: 500 10.5px/1.4 var(--sv-s); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory-3); text-shadow: none; }
+.sv-buy .btn { margin-bottom: 4px; }
+
+/* 10 · in their words */
+.sv--voices .slide__body { align-self: center; max-width: 1180px; display: grid; gap: clamp(26px, 5vh, 56px); }
+.sv-quote { margin: 0; position: relative; }
+.sv-quote blockquote { margin: 0; font: 300 clamp(28px, 3.7vw, 60px)/1.1 var(--sv-d); letter-spacing: -.02em; color: var(--ivory); text-wrap: balance; max-width: 19em; }
+.sv-quote blockquote::before { content: "“"; position: absolute; left: -.08em; top: -.42em; font: italic 300 clamp(80px, 9vw, 150px)/1 var(--sv-d); color: var(--gold); opacity: .55; z-index: -1; }
+.sv-quote blockquote em { font-style: italic; color: var(--gold-hi); }
+.sv-quote--2 { justify-self: end; max-width: 34em; }
+.sv-quote--2 blockquote { font: italic 300 clamp(20px, 2.1vw, 32px)/1.3 var(--sv-d); color: var(--ivory-2); }
+.sv-quote--2 blockquote::before { font-size: clamp(56px, 6vw, 96px); top: -.3em; }
+.sv-quote figcaption { margin-top: 14px; font: 600 10.5px/1.4 var(--sv-s); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+
+/* 11 · the finder keeps its own look; only its words change face */
+.sv--find .answer__line { font-family: var(--sv-d); font-weight: 300; }
+.sv--find .chips button, .sv--find .chip { font-family: var(--sv-s); }
+
+/* 12 · how it works */
+.sv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 1120px; }
+.sv-steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; }
+.sv-steps i { grid-row: span 2; font: italic 300 34px/1 var(--sv-d); color: var(--gold-hi); }
+.sv-steps h3 { margin: 2px 0 6px; font: 400 clamp(21px, 2vw, 28px)/1.15 var(--sv-d); color: var(--ivory); }
+.sv-steps p { margin: 0; font: 400 14.5px/1.6 var(--sv-s); color: var(--ivory-2); max-width: 28em; }
+.sv-keeps { list-style: none; margin: 28px 0 0; padding: 16px 0 0; display: grid; gap: 8px; max-width: 1120px; border-top: 1px solid var(--gold-a); }
+.sv-keeps li { font: 400 14px/1.5 var(--sv-s); color: var(--ivory-3); }
+.sv-keeps b { font: italic 400 17px/1 var(--sv-d); color: var(--ivory); margin-right: 4px; }
+
+/* 13 · beyond readings */
+.sv-two { display: grid; gap: 24px; }
+.sv-two h3 { margin: 0 0 8px; font: italic 300 clamp(22px, 2vw, 28px)/1.2 var(--sv-d); color: var(--gold-hi); }
+.sv-two p { margin: 0 0 10px; font: 400 15px/1.65 var(--sv-s); color: var(--ivory-2); max-width: 30em; }
+
+/* 14 · questions */
+.page-services .faq { margin-left: 0; }
+.page-services .faq summary { font-family: var(--sv-d); font-weight: 300; letter-spacing: -.01em; }
+.page-services .faq details > div { font-family: var(--sv-s); font-size: 15.5px; line-height: 1.7; }
+
+/* 15 · close */
+.sv--close .sv-lede { margin-top: 4px; }
+
+/* ---------------------------------------------------------------- phones first, then up */
+@media (max-width: 899px) {
+  .sv-display { font-size: clamp(40px, 11.2vw, 60px); }
+  .sv-h { font-size: clamp(33px, 9vw, 46px); }
+  .sv-h--offer { font-size: clamp(36px, 10vw, 52px); }
+  .sv-who { font-size: 20px; margin-top: 8px; }
+  .sv-folio { margin-bottom: 12px; }
+  .sv-fit { gap: 18px; }
+  .sv-fit li { padding-top: 11px; padding-bottom: 11px; }
+  .sv-fit__yes li::before { top: 11px; }
+  .sv-menu a { padding: 13px 2px; }
+  .sv-menu__d small { display: block; width: max-content; margin: 6px 0 0; }
+  .sv-buy { gap: 12px 20px; margin-top: 16px; padding-top: 14px; }
+  .sv-buy .btn { flex: 1 1 auto; }
+  .sv-quote blockquote::before { left: -.02em; }
+  .sv-quote--2 { justify-self: start; }
+  .sv-steps { gap: 16px; }
+  .sv-steps p { font-size: 14px; }
+  .btns .btn { flex: 1 1 auto; }
+}
+/* phones: every slide on one screen. Words, then the plate taking whatever height is left, then the rest;
+   price and button share a row */
+@media (max-width: 899px) {
+  .page-services .slide__stage { min-height: clamp(110px, 17vh, 200px); }
+  .pl { min-height: 150px; }
+  .pl--hero { min-height: 200px; margin: 0 calc(var(--pad) * -.5); }
+  .pl--cameo { min-height: 190px; }
+  .sv-buy { flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+  .sv-buy .btn { flex: 0 0 auto; padding-left: 20px; padding-right: 20px; }
+  .sv-price { font-size: clamp(38px, 10.4vw, 48px); }
+  .sv-price small { font-size: 10px; letter-spacing: .13em; }
+  /* a reading's slide: closer rows, so its plate can be drawn large */
+  .sv--offer, .sv--vitrine, .sv--why { row-gap: 12px; }
+  .sv--offer .sv-who { font-size: 18.5px; line-height: 1.28; }
+  .sv--offer .sv-list { gap: 6px; }
+  .sv--offer .sv-buy { margin-top: 12px; padding-top: 12px; }
+  .sv-menu a { grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 13px; }
+  .sv-sig { width: 34px; height: 34px; }
+  .sv-list li { font-size: 14.5px; }
+  .sv-why { font-size: 15.5px; margin-top: 14px; }
+  .sv--why .sv-p, .sv--vitrine .sv-p { font-size: 15px; line-height: 1.6; }
+  .sv-figs { gap: 14px 20px; margin-top: 18px; padding-top: 16px; }
+  .sv-figs dt { font-size: 36px; }
+  .sv-figs .sv-figs__stars { font-size: 15px; line-height: 33px; }
+  .sv-figs dd { font-size: 12.5px; }
+  .sv--vitrine .btns .btn, .sv--close .btns .btn, .sv--hero .btns .btn { padding-left: 14px; padding-right: 14px; }
+  .sv--hero .btns, .sv--vitrine .btns { flex-wrap: nowrap; gap: 10px; }
+  .sv--hero .btns .btn, .sv--vitrine .btns .btn { flex: 1 1 0; min-width: 0; letter-spacing: .1em; font-size: 11.5px; }
+  .sv--hero .btns { margin-top: 18px; }
+  .sv--hero .sv-proof { margin-top: 14px; }
+  .sv-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sv-figs__opt { display: none !important; }
+  .sv--how .slide__foot { display: none; }
+  .sv-steps h3 { font-size: 20px; }
+  .sv-keeps { margin-top: 18px; padding-top: 12px; }
+  .sv-two p { font-size: 14px; line-height: 1.55; }
+  .sv--hero .sv-lede { font-size: 15.5px; }
+}
+@media (max-width: 599px) { .sv-wide { display: none; } .sv-narrow { display: inline; } }
+@media (max-width: 899px) and (max-height: 780px) {
+  .sv-why, .sv-note, .sv--hero .sv-proof { display: none; }
+  .sv-list { gap: 6px; }
+  .sv-list li { font-size: 14.5px; }
+  .sv-figs { margin-top: 16px; padding-top: 14px; gap: 12px 20px; }
+  .sv-keeps { display: none; }
+}
+@media (min-width: 900px) {
+  .sv-fit { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .sv-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sv-menu a { grid-template-columns: 46px clamp(240px, 23vw, 350px) minmax(0, 1fr) minmax(24px, .4fr) auto; grid-template-areas: "sig name desc lead price"; gap: 22px; padding: 18px 6px; }
+  .sv-sig { width: 46px; height: 46px; }
+  .sv-menu b { white-space: nowrap; font-size: clamp(23px, 2.1vw, 32px); }
+  .sv--menu .slide__body { max-width: 1120px; }
+  .sv-menu i { display: block; grid-area: lead; align-self: center; height: 1px; background: repeating-linear-gradient(90deg, var(--gold-b) 0 2px, transparent 2px 7px); }
+  .sv-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .sv-keeps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .sv-two { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .page-services .slide--split .slide__head, .page-services .slide--split .slide__foot { max-width: 36rem; }
+  .sv--offer .slide__foot { max-width: 36rem; }
+  .sv-price small { max-width: 26em; }
+  /* beside the words the plate is drawn large, centred in its half of the screen */
+  /* a fixed height, not a minimum: a size container that is not stretched measures 0 tall without one */
+  .page-services .slide--split .pl { align-self: center; height: min(74vh, 720px); min-height: 0; }
+  .page-services .slide--split .pl--hero { height: min(84vh, 820px); }
+  .page-services .slide--split .pl--cameo { height: min(72vh, 680px); }
+}

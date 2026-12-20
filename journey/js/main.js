@@ -173,6 +173,9 @@ sky.onFrame(st => {
 
 // ---- tabs and links: in-site moves go to their scene, everything outside asks first
 $$('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+// the cross, her name and Home all lead back to the front page. Whoever has come through the journey's gate has
+// already entered her world, so the front page opens on the North Star and its four ways on, not on the spark again.
+$$('a[href="../"]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('jp:lamp', '1'); } catch (e) {} }));
 const leave = $('.leave');
 $$('[data-leave]').forEach(el => el.addEventListener('click', e => {
   e.preventDefault();

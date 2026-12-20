@@ -326,7 +326,8 @@ BUILD[3] = (ctx, r) => {
   for (let j = 0; j < 4; j++) { const a = j * TAU / 4; ring.push([.8 + Math.cos(a) * .47, .5 + Math.sin(a) * .47, 0, .8 + Math.cos(a) * .44, .5 + Math.sin(a) * .44, 0, .28]); }
   ring.push([1.1, .95, 0, 1.22, .95, 0, .6]);
   const labels = [{ x: 1.16, y: .99, z: 0, t: '10 µm', it: true, fs: 1.1 }];
-  if (!ctx.narrow) labels.push(
+  // the legend stands to the right of the cell: only where the picture's own place reaches that far (ctx.box)
+  if (!ctx.narrow && (!ctx.box || ctx.box.x1 > 1.62)) labels.push(
     { x: 1.44, y: .2, z: 0, t: 'NUCLEUS', fs: .8 }, { x: 1.44, y: .25, z: 0, t: 'RETICULUM', fs: .8, col: C.EM },
     { x: 1.44, y: .3, z: 0, t: 'MITOCHONDRIA', fs: .8, gold: true }, { x: 1.44, y: .35, z: 0, t: 'GOLGI', fs: .8, gold: true });
   F.overlay = () => ({ lines: ring, labels });
@@ -543,6 +544,7 @@ BUILD[7] = (ctx, r) => {
   for (let i = 0, n = q(46); i < n; i++) { const u = (r() * 2 - 1) * .9, v = r(), [x, y, z] = at(u, v, lift(Math.abs(u))); P(o, x, y, z, C.PALE, .8, .7, R.MOTE, r(), x, y); }
   sky(o, q(360), r, ctx.vb, { y1: .5, dim: .55 });
   const F = finalize(o, ctx, r, { ns: [cx, .2, 0], env: env(7, { g1: [.05, .05, .06], g2: [.025, .085, .06], gas: .42, glow: .3, nsS: 1, nsI: .85, top: [.002, .003, .008], bot: [.006, .008, .014] }) });
+  const NB = ctx.narrow ? 1.5 : 1; // on a phone the pages are small: their light is drawn stronger so they still read
   F.live = (t, out, age = 99) => {
     const T = (age - 3.4) % 13, th0 = T < 0 ? 0 : Math.PI * smoother(clamp(T / 5.5)), vis = Math.pow(Math.sin(th0), .4);
     for (let i = 0; i < F.n; i++) {
@@ -554,7 +556,7 @@ BUILD[7] = (ctx, r) => {
         out.X[i] = x; out.Y[i] = y; out.Z[i] = z; out.A[i] = F.a[i] * vis * (F.p3[i] && Math.cos(th) < 0 ? .4 : 1);
       } else if (ro === R.LINE || ro === R.PAGE) {
         const lx = out.X[i] - cx, ly = out.Y[i] - (by - D * .55), pool = 1 + .7 * Math.exp(-(lx * lx * 3 + ly * ly * 9) / .06);
-        out.A[i] *= pool * (ro === R.LINE ? .8 + .2 * Math.sin(t * .8 + F.p3[i]) : .9 + .1 * Math.sin(t * .5 + F.p3[i]));
+        out.A[i] *= NB * pool * (ro === R.LINE ? .8 + .2 * Math.sin(t * .8 + F.p3[i]) : .9 + .1 * Math.sin(t * .5 + F.p3[i])); out.S[i] *= NB > 1 ? 1.2 : 1;
       } else if (ro === R.MOTE) { const h = fract(F.p1[i] + t * .04); out.X[i] = F.p2[i] + .012 * Math.sin(t * .6 + F.p1[i] * 20) * h; out.Y[i] = F.p3[i] - h * .2; out.A[i] = F.a[i] * Math.pow(Math.sin(Math.PI * h), 1.5); }
       else if (ro === R.MOON) out.A[i] *= .9 + .1 * Math.sin(t * .4 + F.p1[i]);
     }
@@ -1045,4 +1047,123 @@ export function build(i, ctx) {
   const F = BUILD[i](ctx, rng(1000 + i * 77));
   if (ctx.narrow && BOLD[i]) for (let j = 0; j < F.n; j++) if (F.ro[j] !== R.STAR) { F.s[j] *= BOLD[i][0]; F.a[j] = Math.min(1, F.a[j] * BOLD[i][1]); }
   return F;
+}
+
+// ---------------------------------------------------------------- the same sky on the other pages
+// Home · the spark, and the North Star it becomes. Before it is lit: nothing but a small ember in the dark (the
+// real flame of assets/js/flame.js at its first glint, on the North Star's place) and a quiet sky. Hold it and the
+// fire catches; then, on a clock that starts as it catches (F.lit, set by the page, starts it): the fire blows up
+// and throws its embers out (they fly, cool and burn away where they are: none of them becomes a star), while the
+// fire itself shrinks into one point of light that opens into Dhruva, the North Star. Out of the background sky, in
+// their own places, the seven stars of Saptarishi fade up softly; last, faint dotted lines draw between them, and
+// one fainter line runs from the pointers down to the North Star they point at. A page that arrives already lit
+// shows it all at once.
+export const SPARK_BOX = [.5, .15, 1.1, .74];
+export function buildSpark(ctx) {
+  const r = rng(5101), o = [], q = ctx.q, vb = ctx.vb, W = [.8, .66, 0];
+  // Saptarishi round Dhruva, from a polar projection of the real stars (Dubhe, Merak, Phecda, Megrez, Alioth,
+  // Mizar, Alkaid), turned so the seven stand above the North Star with the pointers aimed down at it
+  const RAW = [[11.06, 61.75], [11.03, 56.38], [11.9, 53.7], [12.26, 57.0], [12.9, 55.96], [13.4, 54.9], [13.79, 49.3]]
+    .map(([ra, dec]) => { const rr = 90 - dec, th = ra * 15 * Math.PI / 180; return [rr * Math.cos(th), rr * Math.sin(th)]; });
+  const mx = RAW.reduce((s, p) => s + p[0], 0) / 7, my = RAW.reduce((s, p) => s + p[1], 0) / 7;
+  const rot = -Math.PI / 2 - Math.atan2(my, mx), cr = Math.cos(rot), sr = Math.sin(rot), SC = .0122;
+  const SEVEN = RAW.map(([x, y]) => [W[0] + (x * cr - y * sr) * SC, W[1] + (x * sr + y * cr) * SC]);
+  const T = { settle: 4.5, star0: 2.4, starDur: 5, line0: 7.2, lineDur: .55, point0: 10.4, pointDur: 2.8, lineFade: 1.4 };
+  // each star fades up a little apart from the others, the pointers last
+  const at = k => T.star0 + (6 - k) * .32;
+  // p1 when it appears (seconds after the fire catches), p2 its shimmer phase, p3 its kind of life
+  SEVEN.forEach(([x, y], k) => { for (let j = 0, m = k < 2 ? 6 : 5; j < m; j++) P(o, x + gauss(r) * .0009, y + gauss(r) * .0009, 0, C.CREAM, 1.9, 1, R.GRAHA, at(k) + .04 * r(), r() * TAU); });
+  // the lines, drawn one after another, each from its first star to its second
+  [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1], [1, 0], [0, 3]].forEach(([i, j], li) => {
+    const [x0, y0] = SEVEN[i], [x1, y1] = SEVEN[j], len = Math.hypot(x1 - x0, y1 - y0);
+    for (let k = 0, n = Math.max(4, Math.round(q(150) * len)); k < n; k++) { const u = .12 + .76 * (k + .5) / n; P(o, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, 0, C.G, .72, .32, R.CLINE, T.line0 + (li + u) * T.lineDur, 0); }
+  });
+  { // from the pointers down to the North Star, fainter, drawn last
+    const [x0, y0] = SEVEN[0], dx = W[0] - x0, dy = W[1] - y0;
+    for (let k = 0, n = q(40); k < n; k++) { if (k % 3 === 2) continue; const u = .1 + .78 * (k + .5) / n; P(o, x0 + dx * u, y0 + dy * u, 0, C.G, .68, .24, R.CLINE, T.point0 + u * T.pointDur, 0); }
+  }
+  // the embers the fire throws out as it blows up: p1 when it leaves, p2 its bearing, p3 how far it flies, p4 how
+  // long it burns, p5 its sway. Mostly up and out, slowing as they go, cooling from white-gold to red, and gone.
+  for (let i = 0, n = q(70); i < n; i++) {
+    const b = -Math.PI / 2 + gauss(r) * .95;
+    P(o, W[0], W[1], 0, mixc(C.PALE, C.EO, r() * .6), .7 + r() * .6, .9, R.EMBER, r() * .6, b, .05 + Math.pow(r(), .7) * .2, 2.4 + r() * 2.8, r() * TAU);
+  }
+  // the warmth round the fire, going as it settles
+  for (let i = 0, n = q(110); i < n; i++) { const a = r() * TAU, d = .02 + Math.pow(r(), 1.4) * .16; P(o, W[0] + Math.cos(a) * d, W[1] - .04 + Math.sin(a) * d * 1.1, 0, C.G, .9, .4 * (1 - d / .2), R.GLOW, r() * TAU); }
+  sky(o, q(900), r, vb, { dim: .6, band: .12 });
+  // the rest of the points wait unseen, so the sky stays quiet on a large screen too
+  while (o.length < ctx.N - 1) P(o, vb.x0 + r() * (vb.x1 - vb.x0), vb.y0 + r() * (vb.y1 - vb.y0), 0, C.W, .6, 0, R.HIDE);
+  const E = env(13, { g1: [.12, .07, .04], g2: [.02, .06, .05], gas: .32, glow: .16, dust: .45, nsS: .5, nsI: .95, ray: 0, top: [.002, .003, .006], bot: [.008, .006, .006] });
+  const F = finalize(o, ctx, r, { ns: () => W, env: E });
+  F.lit = 0; F.wick = W.slice(); F.water = W[1] + .05; F.seven = SEVEN; F.t0 = null;
+  const ease = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  F.live = (t, out) => {
+    // the clock: real seconds from the moment the fire caught (the sky's own time slows when frames drop, and this
+    // welcome should not), or long ago for a page that arrives already lit
+    const now = performance.now() / 1000;
+    if (F.lit <= .002) F.t0 = null; else if (F.t0 === null) F.t0 = F.lit > .97 ? now - 60 : now;
+    const ph = F.t0 === null ? -1 : now - F.t0, open = ease((ph - .9) / 4.2);
+    // the point of light the fire leaves opens into the North Star: larger, steadier, with soft rays
+    E.nsS = .5 + .6 * open; E.nsI = .95 + .25 * open; E.ray = .45 * open; E.glow = .16 + .1 * open;
+    for (let i = 0; i < F.n; i++) {
+      common(F, out, i, t);
+      const ro = F.ro[i];
+      if (ro === R.GRAHA) {
+        // fades up out of the background sky, where it has always been
+        const u = clamp((ph - F.p1[i]) / T.starDur);
+        out.A[i] = F.a[i] * u * u * (3 - 2 * u) * (.9 + .1 * Math.sin(t * .5 + F.p2[i]));
+      } else if (ro === R.CLINE) out.A[i] = F.a[i] * ease((ph - F.p1[i]) / T.lineFade);
+      else if (ro === R.EMBER) {
+        // thrown out, slowing, falling a little as it cools, and burning away where it is
+        const u = (ph - F.p1[i]) / F.p4[i];
+        if (u <= 0 || u >= 1) { out.A[i] = 0; continue; }
+        const d = F.p3[i] * (1 - Math.pow(1 - u, 3)), b = F.p2[i];
+        out.X[i] = W[0] + Math.cos(b) * d + Math.sin(u * 6 + F.p5[i]) * .006 * u;
+        out.Y[i] = W[1] - .03 + Math.sin(b) * d + .035 * u * u;
+        const cool = u * u;
+        out.R[i] += (C.E[0] - out.R[i]) * cool; out.G[i] += (C.E[1] - out.G[i]) * cool; out.B[i] += (C.E[2] - out.B[i]) * cool;
+        out.A[i] = F.a[i] * Math.min(1, u * 10) * Math.pow(1 - u, 1.25);
+        out.S[i] = F.s[i] * (1 - .55 * u);
+      } else if (ro === R.GLOW) out.A[i] = F.a[i] * (ph < 0 ? 0 : ease(ph / .4) * (1 - ease((ph - .3) / T.settle))) * (.85 + .15 * Math.sin(t * .8 + F.p1[i]));
+      else if (ro === R.HIDE) out.A[i] = 0;
+      else if (ro === R.STAR) out.A[i] *= .55 + .45 * open;
+    }
+  };
+  return F;
+}
+
+// ---------------------------------------------------------------- her mark, drawn by the stars
+// The real JP monogram (assets/img/jp-mark-192.png), read pixel by pixel: each star takes a place where the gold is,
+// brighter where the metal catches light. The North Star stands at the tip of the pen-nib.
+export const MARK_BOX = [.46, .14, 1.14, .86];
+export function buildMark(ctx, img) {
+  const r = rng(808), o = [], q = ctx.q, { w, h, data } = img, HM = .62, cx = .8, cy = .5;
+  const at = (px, py) => [cx + (px / w - .5) * HM * (w / h), cy + (py / h - .5) * HM];
+  // where the gold is, and how bright
+  const cells = [];
+  let nib = [0, 0];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = (y * w + x) * 4, a = data[k + 3] / 255;
+    if (a < .5) continue;
+    const lum = (data[k] * .3 + data[k + 1] * .55 + data[k + 2] * .15) / 255;
+    cells.push([x, y, lum]);
+    if (y > nib[1]) nib = [x, y]; // the lowest gold pixel is the nib's point
+  }
+  const n = q(1980);
+  for (let i = 0; i < n && cells.length; i++) {
+    let c; for (let t = 0; t < 6; t++) { c = cells[Math.floor(r() * cells.length)]; if (r() < .35 + c[2] * .65) break; }
+    const [x, y] = at(c[0] + r() - .5, c[1] + r() - .5), hi = c[2];
+    const col = hi > .78 ? C.PALE : hi > .55 ? C.G : C.GD;
+    P(o, x, y, (hi - .5) * .06 + gauss(r) * .004, col, .5 + hi * .5 + Math.pow(r(), 7) * .9, .6 + hi * .4, R.CSTAR, .4 + r() * 1.2, r() * TAU);
+  }
+  sky(o, q(400), r, ctx.vb, { dim: .62, band: .18 });
+  const NS = at(nib[0], nib[1] + 1);
+  return finalize(o, ctx, r, { ns: [NS[0], NS[1], .01], env: env(0, { gas: .36, glow: .26, dust: .55, nsS: .62, nsI: 1.1, g1: [.07, .055, .03] }) });
+}
+
+// a quiet night: no picture, only the sky, a faint river of stars and the North Star high in a corner
+export function buildNight(ctx, seed = 77) {
+  const r = rng(seed), o = [];
+  sky(o, ctx.q(2300), r, ctx.vb, { band: .32, warm: .2 });
+  return finalize(o, ctx, r, { ns: [1.32, .2, 0], env: env(5, { gas: .44, glow: .16, dust: .7, nsS: .7 }) });
 }

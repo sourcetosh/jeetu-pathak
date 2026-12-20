@@ -1,141 +1,319 @@
 <!doctype html>
-<html lang="en" class="is-gate">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dr Jeetu Pathak</title>
-<meta name="description" content="Dr Jeetu Pathak: from scientist to seeker. Jyotish as a light that guides you inward.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<title>Dr Jeetu Pathak · Jyotish without fear</title>
+<meta name="description" content="Your stars were never against you. Jyotish readings with Dr Jeetu Pathak: no bad planets, no gemstones, no fear. A scientist by training and a student of Jyotish for thirty years. Online, from anywhere.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05070c">
+<meta property="og:title" content="Dr Jeetu Pathak · Jyotish without fear">
+<meta property="og:description" content="Your stars were never against you. Jyotish readings with Dr Jeetu Pathak: no bad planets, no gemstones, no fear. A scientist by training and a student of Jyotish for thirty years. Online, from anywhere.">
+<meta property="og:image" content="assets/img/jp-mark.png">
+<link rel="icon" href="assets/img/jp-mark-96.png">
+<link rel="apple-touch-icon" href="assets/img/jp-mark-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+Devanagari:wght@300;400&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="journey/js/sky.js">
+<link rel="modulepreload" href="journey/js/formations.js">
+<script>(function(d){d.className='js';try{if(sessionStorage.getItem('jp:lamp')!=='1')d.classList.add('is-gate')}catch(e){}})(document.documentElement);</script>
 </head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="ink" aria-hidden="true"></canvas>
-
-<button class="gate" type="button" aria-label="Begin, with sound">
-  <span class="gate__tap">Tap to begin</span>
-  <span class="gate__sound">with sound</span>
-</button>
-
-<header class="bar" aria-label="Site">
-  <button class="bar__name" type="button" data-go="1">Jeetu Pathak</button>
-  <nav class="tabs" aria-label="Sections">
-    <button type="button" data-go="2">My Journey</button>
-    <button type="button" data-leave="https://drjeetupathak.com/fandq/" data-title="My Jyotish" data-text="This part of my new site is still being written. Read about how I approach Jyotish on my current website?">My Jyotish</button>
-    <button type="button" data-leave="https://drjeetupathak.com/offerings/" data-title="Offerings" data-text="This part of my new site is still being written. See my consultations and sessions on my current website?">Offerings</button>
-    <button type="button" data-leave="https://drjeetupathak.com/books/" data-title="Books" data-text="This part of my new site is still being written. See my books on my current website?">Books</button>
-    <button type="button" data-leave="https://drjeetupathak.com/reflections/" data-title="Reflections" data-text="This part of my new site is still being written. Read my reflections on my current website?">Reflections</button>
-    <button type="button" data-go="14">Contact</button>
-  </nav>
-  <button class="bar__close" type="button" data-go="1" aria-label="Leave the journey"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.6-4.6 4.6 4.6M4.6-4.6-4.6 4.6"/></svg></button>
-  <div class="moon" aria-hidden="true"><svg viewBox="-12 -12 24 24"><circle r="10.6" class="moon__ring"/><circle r="10" class="moon__dark"/><path class="moon__lit" d=""/></svg></div>
-  <button class="sound" type="button" aria-pressed="true" aria-label="Music on"><i></i><i></i><i></i><i></i></button>
+<body data-page="home">
+<a class="skip" href="#main">Skip to the words</a>
+<canvas id="sky" class="heaven" aria-hidden="true"></canvas>
+<canvas id="ink" class="heaven" aria-hidden="true"></canvas>
+<div class="ring" aria-hidden="true"><div class="ring__glow"></div><svg viewBox="0 0 140 140"><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__fill" cx="70" cy="70" r="58" pathLength="1" transform="rotate(-90 70 70)"/></svg></div>
+<header class="hdr">
+  <a class="brand" href="./" aria-label="Dr Jeetu Pathak, home"><img src="assets/img/jp-mark-96.png" alt="" width="40" height="40"><span class="brand__name">Dr Jeetu Pathak</span></a>
+  <nav class="nav" aria-label="Main"><a href="journey/">My Journey</a><a href="readings/">Readings</a><a href="books/">Books</a><a href="reflections/">Reflections</a></nav>
+  <button class="music" type="button" data-music aria-pressed="true" aria-label="Music"><i></i><i></i><i></i><i></i></button>
+  <a class="btn btn--gold btn--sm hdr__cta" href="book/"><span class="ember" aria-hidden="true"></span>Book a reading</a>
+  <a class="hdr__book" href="book/"><span class="ember" aria-hidden="true"></span>Book</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><em>Menu</em></button>
 </header>
-
-<main class="story">
-  <section class="scene scene--home" data-k="1" aria-label="Dr Jeetu Pathak">
-    <div class="scene__head"><h1 class="hero__name">Dr Jeetu Pathak</h1></div>
-    <div class="scene__foot"><p class="scene__t hero__line">The light of Jyotish, to guide you inward.</p>
-      <p class="hero__cue" aria-hidden="true"><i></i><span class="for-fine">Scroll</span><span class="for-touch">Tap or swipe</span></p></div>
-  </section>
-
-  <section class="scene" data-k="2" aria-labelledby="c1">
-    <div class="scene__head"><p class="scene__n">I</p><h2 id="c1">The stars found me first</h2></div>
-    <div class="scene__foot"><p class="scene__t">I was fifteen when my father brought home the Bhrigu Samhita. I set out to prove it wrong.</p>
-      <p class="scene__q">How does one come to know?<cite>Ashtavakra Gita 1.1</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="3" aria-labelledby="c2">
-    <div class="scene__head"><p class="scene__n">II</p><h2 id="c2">A mind of evidence</h2></div>
-    <div class="scene__foot"><p class="scene__t">I became a scientist, and trusted only what I could see under a microscope.</p>
-      <p class="scene__q">Accept what stands to reason, even from a child.<cite>Yoga Vasishtha 2.18</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="4" aria-labelledby="c3">
-    <div class="scene__head"><p class="scene__n">III</p><h2 id="c3">What a life can become</h2></div>
-    <div class="scene__foot"><p class="scene__t">Every stem cell carries a purpose. I didn’t yet know mine.</p>
-      <p class="scene__q">Waves, foam and bubbles are not other than water.<cite>Ashtavakra Gita 2.4</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="5" aria-labelledby="c4">
-    <div class="scene__head"><p class="scene__n">IV</p><h2 id="c4">As within, so above</h2></div>
-    <div class="scene__foot"><p class="scene__t">Then Gurudev Sri Sri Ravi Shankar initiated me, and I began to look within.</p>
-      <p class="scene__q">To the light that shines outside and within, I bow.<cite>Yoga Vasishtha 1.1</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="6" aria-labelledby="c5">
-    <div class="scene__head"><p class="scene__n">V</p><h2 id="c5">The inner laboratory</h2></div>
-    <div class="scene__foot"><p class="scene__t">I left my research to become a full-time seeker. My own life became the experiment.</p>
-      <p class="scene__q">If you seek freedom, take patience, honesty, kindness, contentment and truth as nectar.<cite>Ashtavakra Gita 1.2</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="7" aria-labelledby="c6">
-    <div class="scene__head"><p class="scene__n">VI</p><h2 id="c6">Two in the morning</h2></div>
-    <div class="scene__foot"><p class="scene__t">A few pages of the Yoga Vasishtha every night, until surrender came.</p>
-      <p class="scene__q">“I am not the doer.” Drink this, and be at ease.<cite>Ashtavakra Gita 1.8</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="8" aria-labelledby="c7">
-    <div class="scene__head"><p class="scene__n">VII</p><h2 id="c7">From stars to stillness</h2></div>
-    <div class="scene__foot"><p class="scene__t">People wear gemstones to change their stars. I found the change begins within.</p>
-      <p class="scene__q">You are not earth, water, fire, air or space. You are the witness of them all.<cite>Ashtavakra Gita 1.3</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="9" aria-labelledby="c8">
-    <div class="scene__head"><p class="scene__n">VIII</p><h2 id="c8">The sand already falling</h2></div>
-    <div class="scene__foot"><p class="scene__t">Prarabdha is the karma already in motion. I stopped fighting what was not meant to be.</p>
-      <p class="scene__q">Hardship and plenty each come in their own time.<cite>Ashtavakra Gita 11.3</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="10" aria-labelledby="c9">
-    <div class="scene__head"><p class="scene__n">IX</p><h2 id="c9">The fire that never goes out</h2></div>
-    <div class="scene__foot"><p class="scene__t">At Manikarnika, where the fires never go out, death showed me what a life is for.</p>
-      <p class="scene__q">Burn the forest of not-knowing in the fire of knowing, and be free of sorrow.<cite>Ashtavakra Gita 1.9</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="11" aria-labelledby="c10">
-    <div class="scene__head"><p class="scene__n">X</p><h2 id="c10">What I was made for</h2></div>
-    <div class="scene__foot"><p class="scene__t">I gave my effort to what I was truly made for, not to doors that were never mine.</p>
-      <p class="scene__q">Our tendencies flow like a river. With effort, turn it toward the good.<cite>Yoga Vasishtha</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="12" aria-labelledby="c11">
-    <div class="scene__head"><p class="scene__n">XI</p><h2 id="c11">No planet to fear</h2></div>
-    <div class="scene__foot"><p class="scene__t">A chart is not a verdict. It shows the lessons a soul came to learn in this lifetime.</p>
-      <p class="scene__q">Think yourself free, and you are free.<cite>Ashtavakra Gita 1.11</cite></p></div>
-  </section>
-
-  <section class="scene" data-k="13" aria-labelledby="c12">
-    <div class="scene__head"><p class="scene__n">XII</p><h2 id="c12">A lamp for others</h2></div>
-    <div class="scene__foot"><p class="scene__t">Today I sit with people in their own dark seasons, and help them find their light.</p>
-      <p class="scene__q">Ah! I am untouched, at peace, awareness itself.<cite>Ashtavakra Gita 2.1</cite></p></div>
-  </section>
-
-  <section class="scene scene--dawn" data-k="14" aria-labelledby="c13">
-    <div class="scene__head"><p class="scene__n">Here, now</p><h2 id="c13">What is your life asking of you?</h2></div>
-    <div class="scene__foot"><p class="scene__t">You don’t have to walk it alone.</p>
-      <p class="scene__q">This very moment, you can be at peace.<cite>Ashtavakra Gita 1.4</cite></p>
-      <div class="cta">
-        <button class="btn btn--gold" type="button" data-leave="https://wa.me/917022467381" data-title="Book a consultation" data-text="You are opening WhatsApp to book a consultation with me.">Book a consultation</button>
-        <button class="btn" type="button" data-leave="https://drjeetupathak.com/offerings/" data-title="Offerings" data-text="See my consultations, guidance and meditation sessions on my current website?">Offerings</button>
+<div class="menu" id="menu">
+  <nav aria-label="Menu">
+    <a href="./" aria-current="page"><small>00</small>Home</a>
+    <a href="journey/"><small>01</small>My Journey</a>
+    <a href="readings/"><small>02</small>Readings</a>
+    <a href="books/"><small>03</small>Books</a>
+    <a href="reflections/"><small>04</small>Reflections</a>
+    <a href="life-book/"><small>05</small>The Life Book</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--gold" href="book/"><span class="ember" aria-hidden="true"></span>Book a reading</a>
+    <button class="menu__music" type="button" data-music aria-pressed="true"><span class="music music--inline" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>Music on</span></button>
+    <div class="menu__reach"><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">WhatsApp</a><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a></div>
+  </div>
+</div>
+<main id="main">
+<section class="slide slide--hero" data-scene="lamp" data-holdzone data-title="Enter" id="lamp">
+  <div class="slide__head swap">
+    <div class="gate-only" aria-hidden="true"></div>
+    <div class="hero-only">
+      <h1 class="display hero__line">Your stars were never <em>against you.</em></h1>
+    </div>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot swap">
+    <div class="gate-only">
+      <p class="gate__h">Tap and hold to enter <em>my world.</em></p>
+      <div class="lightme" aria-live="polite">
+        <p class="lightme__ask" data-ask data-idle="With music" data-tap="That was a tap. Hold it, and it catches.">With music</p>
+        <button class="lightme__key" type="button" data-lightkey>Hold Space or Enter to light the fire</button>
       </div>
-      <p class="reach">connect@drjeetupathak.com</p></div>
-  </section>
+      <button class="gate__skip" type="button" data-gate-skip>Enter without the fire</button>
+    </div>
+    <div class="hero-only">
+      <nav class="paths" aria-label="Where would you like to go">
+        <a class="path" href="readings/" style="--i:0"><span class="path__t">Services</span><span class="path__s">Readings, one to one</span></a>
+        <a class="path" href="journey/" style="--i:1"><span class="path__t">Journey</span><span class="path__s">My story, in the stars</span></a>
+        <a class="path" href="books/" style="--i:2"><span class="path__t">Books</span><span class="path__s">Written at night</span></a>
+        <a class="path" href="reflections/" style="--i:3"><span class="path__t">Reflections</span><span class="path__s">Letters from the night</span></a>
+      </nav>
+      <a class="btn btn--gold paths__book" href="book/" style="--i:4"><span class="ember" aria-hidden="true"></span>Book a reading</a>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--split slide--flip" data-scene="chart" data-title="No bad planets" id="no-fear">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>A note on my Jyotish</p>
+    <h2 class="h2" data-rise style="--d:1">There are no bad planets. <em>Only lessons.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">No periods to dread. No gemstones to buy, and no fear to carry home. Only an understanding of your karma, your timing, and the season your life is in.</p>
+  </div>
+</section>
+
+<section class="slide" data-scene="night" data-title="Let it burn" id="burn">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>What you may have been told</p>
+    <h2 class="h2" data-rise style="--d:1">Let it <em>burn.</em></h2>
+    <p class="small" data-rise style="--d:2">Touch each one. Underneath is what is actually true.</p>
+  </div>
+  <div class="slide__body">
+    <div class="burns">
+      <div class="burn" role="button" tabindex="0" aria-label="Burn the fear: Your kundli is bad." data-rise style="--d:2"><div class="burn__truth" data-g="१"><b>The truth</b><span>There is no bad kundli. Every chart carries both ease and challenge.</span></div><p class="burn__fear">“Your kundli is bad.”</p><span class="burn__hint">Touch to burn</span></div>
+      <div class="burn" role="button" tabindex="0" aria-label="Burn the fear: Sade Sati will ruin these years." data-rise style="--d:3"><div class="burn__truth" data-g="२"><b>The truth</b><span>Saturn brings patience, not punishment. A season to understand, not to dread.</span></div><p class="burn__fear">“Sade Sati will ruin these years.”</p><span class="burn__hint">Touch to burn</span></div>
+      <div class="burn" role="button" tabindex="0" aria-label="Burn the fear: Mangal Dosha will delay your marriage." data-rise style="--d:4"><div class="burn__truth" data-g="३"><b>The truth</b><span>One placement among many. Never a verdict on your marriage.</span></div><p class="burn__fear">“Mangal Dosha will delay your marriage.”</p><span class="burn__hint">Touch to burn</span></div>
+      <div class="burn" role="button" tabindex="0" aria-label="Burn the fear: Wear this stone, or else." data-rise style="--d:5"><div class="burn__truth" data-g="४"><b>The truth</b><span>No gemstones. No remedies to buy. Understanding is what changes a life.</span></div><p class="burn__fear">“Wear this stone, or else.”</p><span class="burn__hint">Touch to burn</span></div>
+    </div>
+  </div>
+  <div class="slide__foot">
+    <p class="tale tale--sm tall-only" data-rise style="--d:6">“If astrology has scared you before, I want you to know: that is not the only way to read the sky.”</p>
+  </div>
+</section>
+
+<section class="slide slide--split slide--flip" data-scene="stars" data-title="I · The stars found me first" id="story">
+  <div class="slide__head">
+    <p class="numeral" data-rise>I</p>
+    <h2 class="h2" data-rise style="--d:1">The stars found me <em>first.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">The first book on Jyotish arrived when I was fifteen. I read it, put it down, moved on. Yet over the following decades, this knowledge kept finding me, through books, teachers and meetings that feel, looking back, as though they were always meant to come.</p>
+  </div>
+</section>
+
+<section class="slide slide--split" data-scene="cell" data-title="II · A mind of evidence" id="evidence">
+  <div class="slide__head">
+    <p class="numeral" data-rise>II</p>
+    <h2 class="h2" data-rise style="--d:1">A mind of <em>evidence.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">I was trained as a scientist. I studied immunology and spent years in research, learning to observe carefully, question assumptions and seek evidence before drawing conclusions.</p>
+    <p class="small" data-rise style="--d:3">For many years I lived between two worlds: the seeker, drawn to India’s wisdom traditions, and the scientist, waiting for understanding to come through experience, not belief.</p>
+  </div>
+</section>
+
+<section class="slide slide--split slide--flip" data-scene="book" data-title="III · Two or three pages a day" id="pages">
+  <div class="slide__head">
+    <p class="numeral" data-rise>III</p>
+    <h2 class="h2" data-rise style="--d:1">Two or three pages <em>a day.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">For fifteen years I have read the Yoga Vasishtha every morning, slowly, two or three pages at a time. It is still my companion.</p>
+  </div>
+</section>
+
+<section class="slide slide--split" data-scene="fire" data-title="IV · The fire that never goes out" id="fire">
+  <div class="slide__head">
+    <p class="numeral" data-rise>IV</p>
+    <h2 class="h2" data-rise style="--d:1">The fire that <em>never goes out.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">Then life dismantled everything I thought I understood. My father’s illness. His passing. The long nights that followed.</p>
+    <p class="small" data-rise style="--d:3">At Manikarnika Ghat in Varanasi, standing before the sacred fire, the knowledge I had kept at a careful distance became lived understanding.</p>
+  </div>
+</section>
+
+<section class="slide slide--split slide--flip" data-scene="wheel" data-title="V · A compassionate map" id="map">
+  <div class="slide__head">
+    <p class="numeral" data-rise>V</p>
+    <h2 class="h2" data-rise style="--d:1">A compassionate <em>map.</em></h2>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+  <div class="slide__foot">
+    <p class="tale" data-rise style="--d:2">After that, the charts began to speak differently. Not as predictions. Not as warnings. As a compassionate map of karma, timing, suffering and love.</p>
+  </div>
+</section>
+
+<section class="slide slide--split" data-scene="night" data-title="Who reads your chart" id="who">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Who reads your chart</p>
+    <h2 class="h2" data-rise style="--d:1">I am, above all, <em>a seeker.</em></h2>
+  </div>
+  <figure class="portrait" data-rise><img src="assets/img/her.webp" srcset="assets/img/her-sm.webp 480w, assets/img/her.webp 768w" sizes="(max-width: 899px) 70vw, 520px" width="768" height="904" alt="Dr Jeetu Pathak, in lamplight" decoding="async"></figure>
+  <div class="slide__foot">
+    <p class="tale tale--sm" data-rise style="--d:2">Since then I have sat with hundreds of people through their charts, listening not only to what is happening in their lives, but to what their lives are trying to become.</p>
+    <div class="facts" data-rise style="--d:3">
+      <div><b>30</b><span>years a student of Jyotish</span></div>
+      <div><b>20+</b><span>years teaching meditation with the Art of Living</span></div>
+      <div><b>3</b><span>books on loss, karma and light</span></div>
+    </div>
+    <p class="more" data-rise style="--d:4"><a class="link" href="journey/">My whole journey, in stars <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="slide" data-scene="night" data-title="In their words" id="voices">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>In their words</p>
+    <h2 class="h2" data-rise style="--d:1">What people <em>carry home.</em></h2>
+    <p class="small" data-rise style="--d:2"><span class="stars" aria-hidden="true">★★★★★</span> Every review on Google so far gives five stars.</p>
+  </div>
+  <div class="slide__body voices-wrap" data-rise style="--d:3">
+    <div class="voices" data-voices data-keys tabindex="0" aria-label="Reviews, swipe or use the arrows to read more">
+      <figure><blockquote>“She never uses fear as a tool. There’s no ‘something terrible will happen unless you do this remedy’ pressure.”</blockquote><figcaption>Ashutosh Kr <span>Google review</span></figcaption></figure>
+      <figure><blockquote>“Rather than asking, ‘Why is this happening to me?’ I now ask, ‘What is life inviting me to learn?’ That shift in perspective has been one of the greatest gifts I have ever received.”</blockquote><figcaption>Ekta Sharma <span>Client</span></figcaption></figure>
+      <figure><blockquote>“I left the session feeling lighter, more grounded, and with a level of clarity I hadn’t expected.”</blockquote><figcaption>Nandini Bishnoi <span>Client</span></figcaption></figure>
+      <figure><blockquote>“I was facing a lot of confusion regarding my career direction… Her guidance helped me make a quick, decisive turn and truly brought my confidence back.”</blockquote><figcaption>Sachin Gaikwad <span>Google review</span></figcaption></figure>
+      <figure><blockquote>“I was going through a very difficult phase in my life and felt emotionally overwhelmed… She helped me look at my situation with a more positive and balanced mindset.”</blockquote><figcaption>Ila Bharti <span>Google review</span></figcaption></figure>
+      <figure><blockquote>“We had taken consultation for all 4 members of the family… The way Jeetuji explained the horoscope, it was so positive. We had big relief after listening to it.”</blockquote><figcaption>Jyoti Kupnur <span>Google review</span></figcaption></figure>
+    </div>
+    <div class="voices__nav"><button type="button" data-voices-prev aria-label="Previous review">←</button><span data-voices-count>1 / 6</span><button type="button" data-voices-next aria-label="Next review">→</button></div>
+  </div>
+</section>
+
+<section class="slide slide--find" data-scene="night" data-title="Where would you like light?" id="find">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Where would you like light?</p>
+    <h2 class="h2" data-rise style="--d:1">Every question lives in a <em>house.</em></h2>
+    <p class="small" data-rise style="--d:2">Choose what is on your mind. Its houses light up, and I will tell you which reading fits.</p>
+  </div>
+  <div class="slide__body">
+    <div class="finder" data-finder>
+      <div class="lightchart" data-rise style="--d:3"></div>
+      <div class="finder__side">
+        <div class="chips" data-rise style="--d:4" role="group" aria-label="What is on your mind"></div>
+        <div class="answer" aria-live="polite">
+          <p class="answer__line"></p>
+          <div class="answer__rec" hidden><b>The reading for this</b><strong></strong><span></span></div>
+          <div class="btns" hidden><a class="btn btn--gold" href="#" target="_blank" rel="noopener" data-finder-book><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Book this on WhatsApp</a><a class="btn btn--ghost" href="readings/">Every reading</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-scene="night" data-title="How it works" id="how">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>How it works</p>
+    <h2 class="h2" data-rise style="--d:1">Three steps. <em>No rush in any of them.</em></h2>
+  </div>
+  <div class="slide__body">
+    <ol class="steps">
+      <li data-rise style="--d:2"><i>1</i><h3>Write to me</h3><p>Choose a reading, or simply tell me what is happening. I will suggest what fits, and we find a time.</p></li>
+      <li data-rise style="--d:3"><i>2</i><h3>Share your birth details</h3><p>Date, time and place of birth, as exact as you can. Not sure of the time? Tell me, and we will see what is possible.</p></li>
+      <li data-rise style="--d:4"><i>3</i><h3>We meet, unhurried</h3><p>On Zoom, Google Meet or WhatsApp video, from wherever you are in the world.</p></li>
+    </ol>
+  </div>
+  <div class="slide__foot">
+    <div class="btns" data-rise style="--d:5"><a class="btn btn--gold" href="book/"><span class="ember" aria-hidden="true"></span>Book my reading</a></div>
+  </div>
+</section>
+
+<section class="slide" data-scene="night" data-title="What stays with you" id="keeps">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Before and after we meet</p>
+    <h2 class="h2" data-rise style="--d:1">What stays <em>with you.</em></h2>
+  </div>
+  <div class="slide__body">
+    <ul class="keeps keeps--slide">
+      <li data-rise style="--d:2"><b>A written summary</b><span>of your chart, a day before we meet</span></li>
+      <li data-rise style="--d:3"><b>A follow-up call</b><span>of 15 to 20 minutes, 20 to 45 days later</span></li>
+      <li data-rise style="--d:4"><b>Between us</b><span>sessions are never recorded</span></li>
+      <li data-rise style="--d:5"><b>Nothing to buy</b><span>no stones, no rituals, no fear</span></li>
+    </ul>
+  </div>
+  <div class="slide__foot">
+    <p data-rise style="--d:6"><a class="link" href="readings/">See the readings, from ₹2,499 <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+
+<section class="slide" data-scene="night" data-title="Books" id="books">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>Books</p>
+    <h2 class="h2" data-rise style="--d:1">What the fire <em>taught me.</em></h2>
+    <p class="small only-wide" data-rise style="--d:2">In 2025, life stopped me. What followed, the hospital, the sacred fires of Varanasi, the 2 a.m. silences, became these books. Touch one to turn it over.</p>
+  </div>
+  <div class="slide__body">
+    <div class="shelf">
+      <article class="bk" data-rise style="--d:2">
+        <div class="bk__stage" tabindex="0" role="button" aria-label="Until the Fire. Turn the book over" style="--ar:.605"><div class="bk__glow"></div><div class="book3d"><div class="book3d__front"><img src="assets/img/cover-until-the-fire.webp" alt="Cover of Until the Fire" width="600" height="992" loading="lazy"></div><div class="book3d__spine"><span>Until the Fire</span></div><div class="book3d__pages"></div><div class="book3d__back"><small>From the book</small><p>“I did not cry when he died. That was not strength. That was a dam.”</p><img src="assets/img/jp-mark-96.png" alt="" width="28" height="28"></div></div><div class="bk__shadow"></div></div>
+        <span class="bk__tag">Memoir · English</span><h3>Until the Fire</h3><p class="bk__line">What death taught me about living.</p>
+      </article>
+      <article class="bk" data-rise style="--d:3">
+        <div class="bk__stage" tabindex="0" role="button" aria-label="Agni Tak. Turn the book over" style="--ar:.707"><div class="bk__glow"></div><div class="book3d"><div class="book3d__front"><img src="assets/img/cover-agni-tak.webp" alt="अग्नि तक का आवरण" width="600" height="849" loading="lazy"></div><div class="book3d__spine"><span lang="hi">अग्नि तक</span></div><div class="book3d__pages"></div><div class="book3d__back"><small>पुस्तक से</small><p lang="hi" class="hindi">“समर्पण कोई प्रयास नहीं है। उसे किया नहीं जाता। वह अपने आप घटित होता है।”</p><img src="assets/img/jp-mark-96.png" alt="" width="28" height="28"></div></div><div class="bk__shadow"></div></div>
+        <span class="bk__tag">Hindi</span><h3><span class="hindi" lang="hi">अग्नि तक</span></h3><p class="bk__line hindi" lang="hi">एक मृत्यु जो जीना सिखा गई</p>
+      </article>
+      <article class="bk" data-rise style="--d:4">
+        <div class="bk__stage" tabindex="0" role="button" aria-label="The Lantern in the Dark. Turn the book over" style="--ar:.602"><div class="bk__glow"></div><div class="book3d"><div class="book3d__front"><img src="assets/img/cover-lantern-in-the-dark.webp" alt="Cover of The Lantern in the Dark" width="600" height="997" loading="lazy"></div><div class="book3d__spine"><span>The Lantern in the Dark</span></div><div class="book3d__pages"></div><div class="book3d__back"><small>From the book</small><p>“I am here to hand you the lamp. The walking is yours.”</p><img src="assets/img/jp-mark-96.png" alt="" width="28" height="28"></div></div><div class="bk__shadow"></div></div>
+        <span class="bk__tag">Karma, loss and the stars</span><h3>The Lantern in the Dark</h3><p class="bk__line">The chart as a doorway, never a life sentence.</p>
+      </article>
+      <article class="bk" data-rise style="--d:5">
+        <div class="bk__stage" tabindex="0" role="button" aria-label="Becoming Love. Turn the book over" style="--ar:.667"><div class="bk__glow"></div><div class="book3d"><div class="book3d__front"><img src="assets/img/cover-becoming-love.webp" alt="Cover of Becoming Love" width="600" height="900" loading="lazy"></div><div class="book3d__spine"><span>Becoming Love</span></div><div class="book3d__pages"></div><div class="book3d__back"><small>Dedicated</small><p>“To every heart that was broken in love, and found itself on the other side.”</p><img src="assets/img/jp-mark-96.png" alt="" width="28" height="28"></div></div><div class="bk__shadow"></div></div>
+        <span class="bk__tag">A novel · Coming soon</span><h3>Becoming Love</h3><p class="bk__line">Heartbreak, grace and the stars.</p>
+      </article>
+    </div>
+  </div>
+  <div class="slide__foot">
+    <p data-rise style="--d:6"><a class="link" href="books/">Read about each book <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="slide slide--close" data-scene="road" data-holdzone data-title="Bring your question" id="begin">
+  <div class="slide__head">
+    <p class="eyebrow" data-rise>When you are ready</p>
+    <h2 class="display" data-rise style="--d:1">Bring your <em>question.</em></h2>
+  </div>
+  <div class="slide__foot">
+    <p class="lede" data-rise style="--d:2">I am here to hand you the lamp. The walking is yours.</p>
+    <div class="btns" data-rise style="--d:3"><a class="btn btn--gold" href="book/"><span class="ember" aria-hidden="true"></span>Book my reading</a><a class="btn btn--ghost" href="#" data-wa="Namaste Dr Pathak, I have a question before I book."><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Ask me first</a></div>
+    <p class="reach" data-rise style="--d:4"><a href="#" data-wa>WhatsApp <span class="nw">+91 70224 67381</span></a><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a></p>
+  </div>
+  <div class="slide__stage" data-stage aria-hidden="true"></div>
+</section>
 </main>
-
-<dialog class="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
-  <p class="leave__eyebrow">Leaving this page</p>
-  <h2 class="leave__title" id="leave-title"></h2>
-  <p class="leave__text" id="leave-text"></p>
-  <p class="leave__url"></p>
-  <div class="leave__row"><button class="btn btn--gold leave__go" type="button">Continue</button><button class="btn leave__stay" type="button">Stay here</button></div>
-</dialog>
-
-<noscript><p class="noscript">Dr Jeetu Pathak. This site needs JavaScript for its night sky; her current site is at drjeetupathak.com.</p></noscript>
-<script type="module" src="js/main.js"></script>
+<footer class="foot" data-nodock>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand"><img src="assets/img/jp-mark-192.png" alt="JP, the mark of Dr Jeetu Pathak" width="64" height="64"><p>Perspective, not prediction. When you are ready to understand your life instead of fearing it, I am here.</p></div>
+      <div><h4>Begin</h4><ul><li><a href="book/">Book a reading</a></li><li><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Ask a question first</a></li><li><a href="readings/">Readings and prices</a></li><li><a href="life-book/">The Life Book</a></li><li><a href="readings/#questions">Questions people ask</a></li></ul></div>
+      <div><h4>Read and reach</h4><ul><li><a href="journey/">My Journey</a></li><li><a href="books/">Books</a></li><li><a href="reflections/">Reflections</a></li><li><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a></li><li><a href="tel:+917022467381">+91 70224 67381</a></li></ul></div>
+    </div>
+    <nav class="foot__social" aria-label="Elsewhere"><a href="https://www.instagram.com/dr.jeetupathak/" data-leave-name="Instagram">Instagram</a><a href="https://www.youtube.com/channel/UCjB1LDwxznxpurfcK4Yg0Yg" data-leave-name="YouTube">YouTube</a><a href="https://www.linkedin.com/in/drjeetupathak/" data-leave-name="LinkedIn">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61597322224159" data-leave-name="Facebook">Facebook</a><a href="https://x.com/drjeetupathak" data-leave-name="X">X</a></nav>
+    <div class="foot__base"><span>© <span data-year></span> Dr Jeetu Pathak</span><span class="tonight"><canvas aria-hidden="true"></canvas><span></span></span></div>
+  </div>
+</footer>
+<div class="leave" role="dialog" aria-modal="true" aria-labelledby="leave-h"><div class="leave__card"><img src="assets/img/jp-mark-96.png" alt="" width="46" height="46"><h2 id="leave-h">You are leaving for <span data-leave-to></span></h2><p>This opens <span data-leave-host></span> in a new tab. This site will stay open here.</p><div class="btns"><a class="btn btn--gold" data-leave-go href="#" target="_blank" rel="noopener">Continue</a><button class="btn btn--ghost" type="button" data-leave-stay>Stay here</button></div></div></div>
+<script type="module" src="assets/js/home.js"></script>
 </body>
 </html>

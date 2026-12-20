@@ -1,0 +1,134 @@
+/* ================================================================ THE LIFE BOOK
+   A light studio instead of the night: no black anywhere. One book on a canvas fixed behind the slides
+   (assets/js/lifebook.js). Each edition brings its own backdrop, its own type and its own ink, slide by slide:
+     I   Dhruva   lapis and gold     Cinzel numerals, Cormorant Garamond
+     II  Agni     vermilion and gold Rozha One
+     III Chandra  ivory and rose gold Bodoni Moda */
+@property --pool-x { syntax: '<length>'; inherits: true; initial-value: 50vw; }
+@property --pool-y { syntax: '<length>'; inherits: true; initial-value: 50vh; }
+
+body.page-light {
+  --hdr-ink: #1f2d55; --hdr-ink-2: rgba(31, 45, 85, .72); --hdr-acc: #8a6a2a;
+  background: #e9edf4; color: #1f2d55;
+  transition: --pool-x 2.4s cubic-bezier(.65, 0, .35, 1), --pool-y 2.4s cubic-bezier(.65, 0, .35, 1);
+}
+body.page-light[data-edition="agni"] { --hdr-ink: #5e1a12; --hdr-ink-2: rgba(94, 26, 18, .72); --hdr-acc: #a5551b; background: #f3e6d6; }
+body.page-light[data-edition="chandra"] { --hdr-ink: #573a33; --hdr-ink-2: rgba(87, 58, 51, .72); --hdr-acc: #a76653; background: #f1e8e3; }
+
+/* the studio: a wall that falls to a floor, a pool of light where the book stands, and the canvas */
+.lb-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.lb-sky i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.lb-sky [data-ed="dhruva"] { background: linear-gradient(180deg, #f4f6fa 0%, #e6ebf3 50%, #cfd9e7 78%, #c2cee0 100%); }
+.lb-sky [data-ed="agni"] { background: linear-gradient(180deg, #fbf4ea 0%, #f3e4d0 50%, #e6cba8 78%, #dcbb93 100%); }
+.lb-sky [data-ed="chandra"] { background: linear-gradient(180deg, #faf5f2 0%, #f2e8e2 50%, #e4d5cc 78%, #d9c7bc 100%); }
+body[data-edition="dhruva"] .lb-sky [data-ed="dhruva"], body[data-edition="agni"] .lb-sky [data-ed="agni"], body[data-edition="chandra"] .lb-sky [data-ed="chandra"] { opacity: 1; }
+.lb-pool { position: absolute; inset: 0; background: radial-gradient(ellipse 46vmax 34vmax at var(--pool-x) var(--pool-y), rgba(255, 255, 255, .78), rgba(255, 255, 255, .26) 45%, rgba(255, 255, 255, 0) 72%); }
+.lb-sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 42%, transparent 58%, rgba(70, 50, 40, .1)); }
+#lb-book { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity var(--fade, .6s) ease, clip-path 2.2s cubic-bezier(.65, 0, .35, 1); }
+#lb-book:not(.is-ready) { opacity: 0 !important; }
+body.lb-away #lb-book { opacity: 0 !important; transition: opacity .7s ease; }
+.lb-loading { position: fixed; z-index: 1; left: 50%; top: 56%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; margin: 0; font: 500 10.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--hdr-ink-2); transition: opacity .8s; }
+.lb-loading i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; border-top-color: transparent; animation: lbspin 1.4s linear infinite; }
+@keyframes lbspin { to { transform: rotate(360deg); } }
+body.lb-ready .lb-loading, body.lb-failed .lb-loading, body.lb-away .lb-loading { opacity: 0; pointer-events: none; }
+
+/* ---- each edition's ink and type, carried by its slides */
+.lb { --ink: #1f2d55; --ink-2: rgba(31, 45, 85, .8); --ink-3: rgba(31, 45, 85, .58); --acc: #8a6a2a; --line: rgba(31, 45, 85, .2); --chip: #22407f;
+  --hfont: "Cormorant Garamond", Georgia, serif; --hw: 500; --hls: -.012em; --em: italic; --numfont: Cinzel, serif; --ledefont: italic 400 clamp(20px, 2.1vw, 25px)/1.45 "Cormorant Garamond", Georgia, serif;
+  color: var(--ink); text-align: left; }
+.lb[data-edition="agni"] { --ink: #5e1a12; --ink-2: rgba(94, 26, 18, .82); --ink-3: rgba(94, 26, 18, .6); --acc: #b0541a; --line: rgba(94, 26, 18, .2); --chip: #a1241a;
+  --hfont: "Rozha One", Georgia, serif; --hw: 400; --hls: 0; --em: normal; --numfont: "Rozha One", serif; }
+.lb[data-edition="chandra"] { --ink: #573a33; --ink-2: rgba(87, 58, 51, .82); --ink-3: rgba(87, 58, 51, .6); --acc: #a76653; --line: rgba(87, 58, 51, .2); --chip: #e9dfcf;
+  --hfont: "Bodoni Moda", Georgia, serif; --hw: 400; --hls: -.02em; --em: italic; --numfont: "Bodoni Moda", serif; --ledefont: italic 400 clamp(18px, 1.8vw, 22px)/1.5 "Bodoni Moda", Georgia, serif; }
+
+.lb .slide__head, .lb .slide__foot { max-width: 34rem; margin: 0; }
+.lb__stage { grid-area: stage; position: relative; min-height: 0; }
+.lb__eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 14px; font: 500 11px/1.3 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--acc); }
+.lb__eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .7; }
+.lb__title, .lb__h { margin: 0; font-family: var(--hfont); font-weight: var(--hw); letter-spacing: var(--hls); color: var(--ink); text-wrap: balance; }
+.lb__title { font-size: clamp(42px, 6vw, 88px); line-height: .98; }
+.lb__h { font-size: clamp(36px, 4.6vw, 70px); line-height: 1.02; }
+.lb__title em, .lb__h em { font-style: var(--em); color: var(--acc); }
+.lb[data-edition="agni"] .lb__h, .lb[data-edition="agni"] .lb__title { line-height: 1.08; }
+.lb__num { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 10px; }
+.lb__num b { font: 400 clamp(56px, 7vw, 104px)/.8 var(--numfont); color: var(--acc); }
+.lb[data-edition="dhruva"] .lb__num b { font-weight: 600; letter-spacing: .04em; }
+.lb[data-edition="chandra"] .lb__num b { font-style: italic; }
+.lb__num span { padding-bottom: 6px; font: 500 11px/1.3 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--ink-3); }
+.lb__lede { margin: 0; max-width: 30em; font: var(--ledefont); color: var(--ink); text-wrap: pretty; }
+.lb__p { margin: 0; max-width: 33em; font: 400 16px/1.72 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+.lb__made { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 500 10.5px/1.7 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
+.lb__note { margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+
+/* the three editions, as names you can go to, and as a choice on the last slide */
+.lb-eds, .lb-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.lb-eds a, .lb-pick button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .42); font: 500 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); cursor: pointer; transition: background .4s, border-color .4s, transform .5s var(--ease); -webkit-tap-highlight-color: transparent; }
+.lb-eds a:hover, .lb-pick button:hover { background: rgba(255, 255, 255, .8); transform: translateY(-1px); }
+.lb-eds b, .lb-pick b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 600 11px/1 Cinzel, serif; letter-spacing: 0; color: #f0cd80; background: #22407f; box-shadow: inset 0 0 0 1px rgba(240, 205, 128, .5); }
+.lb-eds a:nth-child(2) b, .lb-pick button:nth-child(2) b { font-family: "Rozha One", serif; color: #ecbd66; background: #a1241a; }
+.lb-eds a:nth-child(3) b, .lb-pick button:nth-child(3) b { font: italic 400 12px/1 "Bodoni Moda", serif; color: #c07a63; background: #efe6d8; box-shadow: inset 0 0 0 1px rgba(192, 122, 99, .6); }
+.lb-pick button[aria-checked="true"] { background: #fff; border-color: var(--acc); box-shadow: 0 8px 24px -14px rgba(60, 40, 20, .5); }
+.btn--line { color: var(--ink); border-color: var(--line); background: rgba(255, 255, 255, .4); }
+.btn--line:hover { background: rgba(255, 255, 255, .8); border-color: var(--acc); }
+.lb .btns { justify-content: flex-start; margin-top: 20px; }
+
+/* what is inside: four parts */
+.lb--parts .slide__body { grid-area: stage; align-self: center; max-width: 1000px; margin: 0; }
+.lb-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px 40px; }
+.lb-parts li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lb-parts b { grid-row: span 2; font: 400 30px/1 var(--numfont); font-style: italic; color: var(--acc); }
+.lb-parts h3 { margin: 0 0 4px; font: var(--hw) clamp(21px, 2.2vw, 28px)/1.15 var(--hfont); color: var(--ink); }
+.lb-parts p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* phones: words above and below, the book between them */
+@media (max-width: 899px) {
+  .lb { row-gap: 10px; }
+  .lb__stage { min-height: 34vh; min-height: 34svh; }
+  .lb--wide .lb__stage { min-height: 30vh; min-height: 30svh; }
+  .lb__h { font-size: clamp(32px, 8.6vw, 44px); }
+  .lb__title { font-size: clamp(38px, 10.4vw, 52px); }
+  .lb__num b { font-size: 54px; }
+  .lb__p { font-size: 15px; line-height: 1.62; }
+  .lb__made { margin-top: 12px; padding-top: 10px; font-size: 9.5px; letter-spacing: .18em; }
+  .lb-eds a, .lb-pick button { padding-right: 12px; letter-spacing: .14em; font-size: 10.5px; }
+  .lb-parts { gap: 10px; }
+  .lb-parts p { font-size: 13.5px; line-height: 1.5; }
+  .lb .btns .btn { flex: 1 1 auto; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .lb__made, .lb__note { display: none; }
+  .lb-parts p { display: none; }
+}
+/* wide screens: the words in a column on the left, the book on the right */
+@media (min-width: 900px) {
+  .lb { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); grid-template-areas: ". stage" "head stage" "foot stage" ". stage"; column-gap: clamp(40px, 5vw, 96px); row-gap: 22px; }
+  .lb--wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .lb__stage { min-height: 62vh; }
+  .lb--parts { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head" "stage" "foot"; }
+  .lb--parts .slide__head { max-width: 50rem; }
+  .lb-parts { grid-template-columns: 1fr 1fr; }
+}
+
+/* the header, the rail and the footer, on a light page */
+.page-light .brand__name { color: var(--hdr-ink); transition: color 1.2s; }
+.page-light .nav a { color: var(--hdr-ink-2); }
+.page-light .nav a:hover { color: var(--hdr-ink); }
+.page-light .nav a[aria-current="page"] { color: var(--hdr-acc); }
+.page-light .menu-btn { color: var(--hdr-ink); }
+.page-light .menu-btn i::before, .page-light .menu-btn i::after { background: var(--hdr-ink); }
+.page-light .music i { background: var(--hdr-ink); }
+.page-light .hdr::before { background: rgba(250, 247, 243, .72); }
+.menu-open .page-light .brand__name, .menu-open .page-light .menu-btn { color: var(--ivory); }
+.menu-open .page-light .menu-btn i::before, .menu-open .page-light .menu-btn i::after { background: var(--gold-hi); }
+.page-light .rail button::before { background: var(--hdr-ink); opacity: .24; }
+.page-light .rail button[aria-current]::before { background: var(--hdr-acc); opacity: 1; box-shadow: none; }
+.page-light .rail button::after { color: var(--hdr-ink-2); }
+.page-light .progress { background: rgba(31, 45, 85, .08); }
+.page-light .foot { position: relative; z-index: 2; border-top-color: rgba(120, 90, 50, .18); background: linear-gradient(180deg, rgba(255, 255, 255, 0), #f3eee7 90px); }
+.page-light .foot__brand p { color: #4d4652; }
+.page-light .foot h4 { color: #8a6a2a; }
+.page-light .foot ul { color: #5d5762; }
+.page-light .foot ul a:hover, .page-light .foot__social a:hover { color: #8a6a2a; }
+.page-light .foot__social { border-top-color: rgba(120, 90, 50, .14); }
+.page-light .foot__social a { color: #5d5762; }
+.page-light .foot__base { color: #857d88; border-top-color: rgba(60, 40, 30, .08); }

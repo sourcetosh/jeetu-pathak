@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · The Life Book in 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@1,400&family=Rozha+One&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #2a2a2a; }
+  body { background: linear-gradient(#eef1f6, #cdd7e6); transition: background 1s; }
+  body[data-ed="agni"] { background: linear-gradient(#f6ece0, #e7cfb3); }
+  body[data-ed="chandra"] { background: linear-gradient(#f5eeea, #e2d5cd); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  .ui { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+  .ui button { padding: 8px 12px; border: 1px solid rgba(0,0,0,.2); border-radius: 99px; background: rgba(255,255,255,.7); cursor: pointer; }
+  .ui button.on { background: #2a2a2a; color: #fff; }
+  #msg { position: fixed; top: 10px; left: 12px; z-index: 2; }
+</style>
+</head>
+<body data-ed="dhruva">
+<canvas id="c"></canvas>
+<div id="msg">loading…</div>
+<div class="ui" id="ui"></div>
+<script type="module">
+import { createBook, VIEWS } from '../assets/js/lifebook/book3d.js';
+import { EDITIONS } from '../assets/js/lifebook/editions.js';
+const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), msg = document.getElementById('msg');
+const ed0 = q.get('ed') || 'dhruva', v0 = q.get('view') || 'hero';
+document.body.dataset.ed = ed0;
+const t = performance.now();
+const book = await createBook({ canvas: document.getElementById('c'), edition: ed0, view: v0, pages: ['../assets/img/lifebook/page-08.webp', '../assets/img/lifebook/page-09.webp'] });
+window.__book = book;
+msg.textContent = `ready in ${Math.round(performance.now() - t)} ms`;
+const mk = (label, fn, group) => { const b = document.createElement('button'); b.textContent = label; b.dataset.g = group; b.onclick = () => { fn(); [...ui.querySelectorAll(`[data-g="${group}"]`)].forEach(x => x.classList.toggle('on', x === b)); }; ui.appendChild(b); return b; };
+Object.keys(EDITIONS).forEach(k => mk(EDITIONS[k].name, () => { document.body.dataset.ed = k; book.setEdition(k); }, 'ed').classList.toggle('on', k === ed0));
+Object.keys(VIEWS).forEach(k => mk(k, () => book.setView(k), 'v').classList.toggle('on', k === v0));
+</script>
+</body>
+</html>

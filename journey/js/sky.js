@@ -131,14 +131,17 @@ const mix = (a, b, t) => a + (b - a) * t;
 const mix3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 const LIFE = .72; // every formation lives at this pace: slow, never busy
 
-export function createSky(cv, ink, { reduce, N }) {
-  const n = N - 1, forms = new Array(COUNT).fill(null);
+export function createSky(cv, ink, { reduce, N, count = COUNT, fonts = {}, sweep = false }) {
+  const opts = { sweep };
+  // the type of the words drawn in the sky (pages outside the Journey set their own)
+  const FONT = Object.assign({ label: 'Cinzel, "Times New Roman", serif', labelW: '', track: .26, it: '"Cormorant Garamond", Georgia, serif', deva: '"Noto Serif Devanagari", serif' }, fonts);
+  const n = N - 1, forms = new Array(count).fill(null);
   const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
   const c2 = gl ? null : cv.getContext('2d');
   const ic = ink.getContext('2d');
   const mk = () => ({ X: new Float32Array(n), Y: new Float32Array(n), Z: new Float32Array(n), S: new Float32Array(n), A: new Float32Array(n), R: new Float32Array(n), G: new Float32Array(n), B: new Float32Array(n) });
   const LA = mk(), LB = mk();
-  const r = rng(91), RND = new Float32Array(n), ORD = new Float32Array(n), DLY = new Float32Array(n), born = new Float32Array(COUNT);
+  const r = rng(91), RND = new Float32Array(n), ORD = new Float32Array(n), DLY = new Float32Array(n), born = new Float32Array(count);
   for (let i = 0; i < n; i++) { RND[i] = r(); ORD[i] = .4 + Math.pow(r(), 1.5) * 7; }
   const STR = 9, buf = new Float32Array(n * STR);
 
@@ -203,10 +206,24 @@ export function createSky(cv, ink, { reduce, N }) {
   function begin(k, dur) {
     const A = forms[cur], ns = nsOf(A, tl, tl - born[cur]), { k: s, dx, dy } = A.xf || XF0;
     for (let i = 0; i < n; i++) DLY[i] = .26 * (.25 * RND[i] + .75 * Math.min(1, Math.hypot(A.x[i] * s + dx - ns[0], A.y[i] * s + dy - ns[1]) / 1.2));
+    if (opts.sweep) sides(forms[k], SIDE);
     tr = { a: cur, b: k, f: 0, dir: 1, dur: dur / 1000, sgn: k > cur ? 1 : -1 }; born[k] = tl;
   }
+  // (opts.sweep) the stars never fall from one picture to the next: each one swings out to its own side of the
+  // screen, the side of the picture it is going to, and sweeps in from there, so a picture gathers from left and
+  // right into its centre
+  const SIDE = new Float32Array(n), GSIDE = new Float32Array(n);
+  function sides(B, SIDE) {
+    const { k: s, dx } = B.xf || XF0, c = .8 * s + dx;
+    for (let i = 0; i < n; i++) SIDE[i] = (B.x[i] * s + dx < c ? -1 : 1) * (.75 + .5 * RND[i]);
+  }
+  const edgeX = sd => (sd < 0 ? -L.ox / L.U - .08 : (W - L.ox) / L.U + .08);
+  // on arrival the first picture gathers the same way, from beyond both edges
+  let gatherT = -1;
+  const GD = new Float32Array(n);
+  for (let i = 0; i < n; i++) GD[i] = 1.4 * Math.pow(r(), 1.2);
   function go(k, dur) {
-    if (k < 0 || k >= COUNT || !forms[k]) return;
+    if (k < 0 || k >= count || !forms[k]) return;
     if (tr) {
       if (k === tr.a) { tr.dir = -1; queued = null; return; }
       if (k === tr.b) { tr.dir = 1; queued = null; return; }
@@ -249,6 +266,7 @@ export function createSky(cv, ink, { reduce, N }) {
 
     const yaw = .045 * Math.sin(t * .045) + mouse.sx * .06, pit = .028 * Math.sin(t * .033) + mouse.sy * .04;
     cyw = Math.cos(yaw); syw = Math.sin(yaw); cpi = Math.cos(pit); spi = Math.sin(pit);
+    if (gatherT >= 0 && tg - gatherT > 5.2) gatherT = -2; // gathered
     const sc = L.U / 470 * DPR, glob = bright * (1 + flash * .6), wakeA = woke ? clamp((tg - tWake) * 1.2) : 0;
     let o = 0;
     for (let i = 0; i < n; i++) {
@@ -256,12 +274,21 @@ export function createSky(cv, ink, { reduce, N }) {
       if (B) {
         let u = (f - DLY[i]) / .74; u = u < 0 ? 0 : u > 1 ? 1 : u;
         const e = u * u * u * (u * (u * 6 - 15) + 10), bm = reduce ? 0 : Math.sin(Math.PI * u), fade = 1 - .38 * bm;
-        x = LA.X[i] + (LB.X[i] - LA.X[i]) * e; y = LA.Y[i] + (LB.Y[i] - LA.Y[i]) * e; z = LA.Z[i] + (LB.Z[i] - LA.Z[i]) * e - .28 * bm;
+        if (opts.sweep && !reduce) {
+          // a curve through a point beyond the edge of the screen on the star's side, level with where it lands
+          const sd = SIDE[i], ex = edgeX(sd), cxp = LB.X[i] + (ex - LB.X[i]) * Math.abs(sd) * .9, cyp = LB.Y[i] * .8 + LA.Y[i] * .2, ie = 1 - e;
+          x = ie * ie * LA.X[i] + 2 * ie * e * cxp + e * e * LB.X[i]; y = ie * ie * LA.Y[i] + 2 * ie * e * cyp + e * e * LB.Y[i];
+          z = LA.Z[i] + (LB.Z[i] - LA.Z[i]) * e - .28 * bm;
+        } else { x = LA.X[i] + (LB.X[i] - LA.X[i]) * e; y = LA.Y[i] + (LB.Y[i] - LA.Y[i]) * e; z = LA.Z[i] + (LB.Z[i] - LA.Z[i]) * e - .28 * bm; }
         s = (LA.S[i] + (LB.S[i] - LA.S[i]) * e) * (1 - .3 * bm); a = (LA.A[i] + (LB.A[i] - LA.A[i]) * e) * fade;
         cr = LA.R[i] + (LB.R[i] - LA.R[i]) * e; cg = LA.G[i] + (LB.G[i] - LA.G[i]) * e; cb = LA.B[i] + (LB.B[i] - LA.B[i]) * e;
         ly = e < .5 ? A.l[i] : B.l[i];
       } else { x = LA.X[i]; y = LA.Y[i]; z = LA.Z[i]; s = LA.S[i]; a = LA.A[i]; cr = LA.R[i]; cg = LA.G[i]; cb = LA.B[i]; ly = A.l[i]; }
-      if (!reduce) a *= Math.max(clamp((tg - ORD[i]) * 1.1), wakeA);
+      if (gatherT >= 0) {
+        // gathering: in from beyond the edge on its side, easing into place, brightening as it comes
+        let v = (tg - gatherT - GD[i]) / 3.6; v = v < 0 ? 0 : v > 1 ? 1 : v;
+        if (v < 1) { const ev = 1 - Math.pow(1 - v, 3), sd = GSIDE[i]; x += (edgeX(sd) - x) * Math.abs(sd) * (1 - ev) * 1.1; y += (sd * .05 * RND[i]) * (1 - ev); a *= .25 + .75 * ev; }
+      } else if (gatherT === -1 && !reduce) a *= Math.max(clamp((tg - ORD[i]) * 1.1), wakeA);
       proj(x, y, z, pr);
       const blur = clamp((Math.abs(pr[2]) - .3) * 1.35);
       let size = s * sc * 6 * pr[3] * (1 + blur * 2);
@@ -449,10 +476,10 @@ export function createSky(cv, ink, { reduce, N }) {
         const fs = Math.max(9, L.U * k * .02 * (lb.fs || 1)), a = (lb.a ?? .66) * w * g;
         const col = lb.col ? lb.col.map(v => v * 255 | 0).join(',') : lb.gold ? '222,190,120' : '190,198,204';
         ic.fillStyle = `rgba(${col},${a.toFixed(3)})`;
-        if (lb.it) { ic.font = `italic ${fs * 1.1}px "Cormorant Garamond", Georgia, serif`; if ('letterSpacing' in ic) ic.letterSpacing = '0px'; }
-        else { ic.font = `${fs}px Cinzel, "Times New Roman", serif`; if ('letterSpacing' in ic) ic.letterSpacing = `${(fs * .26).toFixed(1)}px`; }
+        if (lb.it) { ic.font = `italic ${fs * 1.1}px ${FONT.it}`; if ('letterSpacing' in ic) ic.letterSpacing = '0px'; }
+        else { ic.font = `${FONT.labelW} ${fs}px ${FONT.label}`; if ('letterSpacing' in ic) ic.letterSpacing = `${(fs * FONT.track).toFixed(1)}px`; }
         ic.fillText(lb.t, pa[0], pa[1]);
-        if (lb.sub) { if ('letterSpacing' in ic) ic.letterSpacing = '0px'; ic.font = `300 ${fs * 1.12}px "Noto Serif Devanagari", serif`; ic.fillStyle = `rgba(222,190,120,${(a * .82).toFixed(3)})`; ic.fillText(lb.sub, pa[0], pa[1] + fs * 1.6); }
+        if (lb.sub) { if ('letterSpacing' in ic) ic.letterSpacing = '0px'; ic.font = `300 ${fs * 1.12}px ${FONT.deva}`; ic.fillStyle = `rgba(222,190,120,${(a * .82).toFixed(3)})`; ic.fillText(lb.sub, pa[0], pa[1] + fs * 1.6); }
       }
       if ('letterSpacing' in ic) ic.letterSpacing = '0px';
     }
@@ -467,10 +494,14 @@ export function createSky(cv, ink, { reduce, N }) {
     pause(v) { if (v) { running = false; cancelAnimationFrame(raf); } else if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); } },
     go, dest,
     jump(k) { tr = null; queued = null; cur = k; born[k] = tl; },
+    gather() { if (reduce || !forms[cur] || !L) return; sides(forms[cur], GSIDE); gatherT = (performance.now() - t0) / 1000; },
     state: () => st,
     wake() { if (woke) return; woke = true; tWake = (performance.now() - t0) / 1000; brightT = 1; flash = 1; },
     pointer(x, y) { mouse.x = (x / W - .5) * 2; mouse.y = (y / H - .5) * 2; mouse.px = x; mouse.py = y; mouse.on = 1; },
     onFrame(cb) { onFrame = cb; },
+    // for pages that set things in the sky: where a point of the shared frame falls on the screen (css px, depth, scale)
+    screen(x, y, z = 0) { const o = [0, 0, 0, 1]; if (L) proj(x, y, z, o); return o; },
+    bright(v) { brightT = v; },
     onArrive(cb) { onArrive = cb; },
   };
 }
