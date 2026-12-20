@@ -211,3 +211,15 @@ html { background: #05070c; }
 }
 @keyframes tbember { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.9, 1.1); } }
 @media (prefers-reduced-motion: reduce) { .tabs .t-book .ember { animation: none; } }
+
+/* ---- phones first: every touch is at least 44 x 44, and no label is set below 11px */
+@media (max-width: 899px) {
+  .tabs .t-book, .sound, .bar__close, .bar__name { position: relative; }
+  .tabs .t-book::before, .sound::before, .bar__close::before, .bar__name::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+  .tabs .t-book { font-size: 11px; letter-spacing: .16em; min-height: 36px; }
+  .btn { min-height: 44px; font-size: 11px; letter-spacing: .14em; padding: 0 16px; }
+  .gate__sound { font-size: 11px; letter-spacing: .34em; padding-left: .34em; }
+  .scene__n, .leave__eyebrow { font-size: 11px; letter-spacing: .3em; padding-left: .3em; }
+  .scene__q cite { font-size: 11px; letter-spacing: .16em; padding-left: .16em; }
+  .hero__cue { font-size: 11px; letter-spacing: .3em; padding-left: .3em; }
+}

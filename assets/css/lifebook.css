@@ -132,3 +132,21 @@ body.lb-ready .lb-loading, body.lb-failed .lb-loading, body.lb-away .lb-loading 
 .page-light .foot__social { border-top-color: rgba(120, 90, 50, .14); }
 .page-light .foot__social a { color: #5d5762; }
 .page-light .foot__base { color: #857d88; border-top-color: rgba(60, 40, 30, .08); }
+
+/* phones: no label below 11px (see PHONES FIRST in site.css), and air between the editions and the words under them */
+@media (max-width: 899px) {
+  .lb__made { font-size: 11px; letter-spacing: .12em; }
+  .lb-eds a, .lb-pick button { font-size: 11px; letter-spacing: .1em; }
+  .lb-loading { font-size: 11px; }
+  .lb-pick { margin-top: 8px; }
+  .lb-pick + .lb__p { margin-top: 14px; }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  .lb--order .lb__stage { min-height: 22vh; min-height: 22svh; }
+  .lb--order .lb__p { font-size: 14.5px; line-height: 1.5; }
+  .lb--order .btns { margin-top: 14px; gap: 8px; }
+}
+@media (max-width: 899px) and (max-height: 660px) {
+  .lb__stage { min-height: 28vh; min-height: 28svh; }
+  .lb--order .lb__stage { min-height: 18vh; min-height: 18svh; }
+}

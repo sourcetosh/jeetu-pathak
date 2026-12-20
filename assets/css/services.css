@@ -262,3 +262,33 @@
   .page-services .slide--split .pl--hero { height: min(84vh, 820px); }
   .page-services .slide--split .pl--cameo { height: min(72vh, 680px); }
 }
+
+/* phones: no label below 11px (see PHONES FIRST in site.css) */
+@media (max-width: 899px) {
+  .sv-folio, .sv-quote figcaption { font-size: 11px; letter-spacing: .26em; }
+  .sv-price small { font-size: 11px; letter-spacing: .08em; }
+  .sv-menu small { font-size: 11px; letter-spacing: .1em; }
+}
+/* a short phone (Safari with its bars): closer rows, so each slide still ends on the screen */
+@media (max-width: 899px) and (max-height: 760px) {
+  .sv-menu a { padding-top: 9px; padding-bottom: 9px; }
+  .sv-menu b { font-size: 21px; }
+  .sv-menu small { margin-left: 0; }
+  .sv--menu .slide__foot { margin-top: 0; }
+  .sv-fit { gap: 12px; }
+  .sv-fit h3 { margin-bottom: 9px; }
+  .sv-fit li { padding-top: 8px; padding-bottom: 8px; font-size: 15px; line-height: 1.4; }
+  .sv-fit__yes li::before { top: 8px; }
+  .pl--cameo { min-height: 154px; }
+  .sv--why .sv-p { font-size: 14.5px; line-height: 1.5; }
+  .sv-two { gap: 14px; }
+  .sv-two p { font-size: 13.5px; line-height: 1.48; margin-bottom: 4px; }
+}
+@media (max-width: 899px) and (max-height: 660px) {
+  .pl { min-height: 132px; }
+  .pl--hero { min-height: 180px; }
+  .pl--cameo { min-height: 136px; }
+  .sv-menu a { padding-top: 6px; padding-bottom: 6px; }
+  .sv-menu b { font-size: 19.5px; }
+  .page-services .slide__stage { min-height: 84px; }
+}

@@ -1078,3 +1078,61 @@ html.at-start body[data-page="home"] .hdr__book, html.at-start body[data-page="h
 @media (max-width: 899px) { .slide--reading .rchart { align-self: center; height: clamp(120px, 20vh, 200px); min-height: 0; } .slide--reading .rchart svg { width: auto !important; left: 50%; transform: translateX(-50%); aspect-ratio: 1; } }
 /* on a tablet the steps keep a reading measure instead of running the full width */
 @media (min-width: 620px) and (max-width: 899px) { .slide .steps { width: min(100%, 520px); margin-inline: auto; } .slide .steps h3 { font-size: 27px; } .slide .steps p { font-size: 16px; } }
+
+/* ================================================================ PHONES FIRST: the floor every page stands on
+   Two rules for anything under 900px: nothing you can touch is smaller than 44 x 44, and no label is set below 11px.
+   Where a control should stay small to the eye, only its touch area grows (::before). New work is drawn at
+   390 x 664 first (an iPhone with Safari's bars showing), then 390 x 844, then wider. */
+@media (max-width: 899px) {
+  /* touch areas */
+  .hdr__book, .menu-btn, .hdr .music { position: relative; }
+  .hdr__book::before, .menu-btn::before, .hdr .music::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+  .link::before { content: ""; position: absolute; inset: 50% 0 auto; height: 44px; transform: translateY(-50%); }
+  .foot ul { gap: 0; }
+  .foot ul a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .letter__t a { display: inline-block; padding: 4px 0; }
+  .foot h4 { margin-bottom: 6px; }
+  .foot__social { gap: 0 24px; padding-top: 12px; }
+  .foot__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+  .menu__reach { gap: 0 22px; }
+  .menu__reach a, .menu__music { display: inline-flex; align-items: center; min-height: 44px; }
+  .btn--sm, .wizard__back, .gate__skip { min-height: 44px; }
+  .check { min-height: 44px; margin-top: -8px; }
+  .check input { width: 22px; height: 22px; }
+
+  /* labels: a little larger, a little closer, so they take the same room */
+  .path__s { font-size: 11px; letter-spacing: .07em; }
+  .slide .burn__hint { font-size: 11px; letter-spacing: .14em; color: rgba(255, 170, 100, .75); }
+  .slide .burn__truth b { font-size: 11px; letter-spacing: .18em; }
+  .bk__tag { font-size: 11px; line-height: 1.3; letter-spacing: .12em; }
+  .bk .link { font-size: 11px; }
+  .gate__skip { font-size: 11px; letter-spacing: .22em; }
+  .hdr__book { font-size: 11px; letter-spacing: .16em; }
+  .lightme__why, .gate-only .lightme__ask, .cue, .voices figcaption span, .tier__flag, .tier__meta, .field > span, .card b, .foot h4,
+  .compose legend span, .compose__label { font-size: 11px; letter-spacing: .2em; }
+
+  /* the chart that chooses: its numbers and house names can be read at phone size */
+  .lc-num { font-size: 18px; }
+  .lc-word { font-size: 20px; }
+  /* once a question is chosen the chart steps back, so the answer and its button are on the same screen */
+  .slide .finder .lightchart { transition: width .8s var(--ease); }
+  .slide .finder[data-reading] .lightchart { width: min(48vw, 20vh, 220px); width: min(48vw, 20svh, 220px); }
+  .slide .finder[data-reading] .answer { margin-top: 8px; }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  .slide:has(.finder[data-reading]) h2 { font-size: 25px; }
+  .slide .finder[data-reading] .lightchart { width: 20vh; width: 20svh; }
+  .slide .finder[data-reading] .chips { margin-top: 6px; padding-bottom: 4px; }
+  .slide .finder[data-reading] .answer { margin-top: 6px; }
+  .slide .answer__line { font-size: 16px; line-height: 1.35; }
+  .slide .answer__rec { margin-top: 8px; padding: 9px 14px; gap: 2px; }
+  .slide .answer__rec b { display: none; }
+  .slide .answer__rec strong { font-size: 20px; }
+  .slide .answer__rec span { font-size: 13.5px; }
+  .slide .answer .btns { margin-top: 10px; gap: 8px; }
+  .slide .answer .btns .btn { min-height: 46px; }
+}
+@media (max-width: 899px) and (max-height: 660px) {
+  .paths .path { padding-top: 8px; padding-bottom: 8px; }
+  .paths__book { margin-top: 8px; }
+}
