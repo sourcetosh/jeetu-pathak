@@ -67,7 +67,7 @@
 .sv-menu small { display: inline-block; margin-left: 8px; padding: 3px 9px; border: 1px solid var(--gold-b); border-radius: 99px; font: 600 9.5px/1.3 var(--sv-s); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); vertical-align: 2px; }
 .sv-menu i { display: none; }
 .sv-menu em { grid-area: price; font: 300 clamp(24px, 2.6vw, 40px)/1 var(--sv-d); font-style: normal; letter-spacing: -.02em; color: var(--gold-hi); white-space: nowrap; }
-.sv-menu li:first-child em { font: italic 300 clamp(17px, 1.6vw, 24px)/1 var(--sv-d); color: var(--ivory-2); }
+.sv-menu .is-order em { font: italic 300 clamp(17px, 1.6vw, 24px)/1 var(--sv-d); color: var(--ivory-2); }
 .sv-menu a:hover { background: linear-gradient(90deg, rgba(214, 178, 107, .08), transparent 70%); padding-left: 14px; }
 .sv-menu a:hover b { color: var(--gold-hi); }
 .sv--menu .slide__foot { margin-top: 6px; }

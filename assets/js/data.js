@@ -2,7 +2,8 @@
 export const SITE = {
   "wa": "917022467381",
   "phone": "+91 70224 67381",
-  "email": "connect@drjeetupathak.com"
+  "email": "connect@drjeetupathak.com",
+  "calendar": "https://calendly.com/thejeetupathak/30min"
 };
 export const READINGS = {
   "domain": {

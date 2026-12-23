@@ -32,7 +32,7 @@ function header(b, nav) {
   <nav aria-label="Menu">
     <a href="${b || './'}"${nav === 'home' ? ' aria-current="page"' : ''}><small>00</small>Home</a>
     ${NAV.map(([k, u, t], i) => `<a href="${b}${u}"${k === nav ? ' aria-current="page"' : ''}><small>0${i + 1}</small>${t}</a>`).join('\n    ')}
-    <a href="${b}life-book/"${nav === 'lifebook' ? ' aria-current="page"' : ''}><small>0${NAV.length + 1}</small>The Life Book</a>
+    ${SITE.lifeBook ? `<a href="${b}life-book/"${nav === 'lifebook' ? ' aria-current="page"' : ''}><small>0${NAV.length + 1}</small>The Life Book</a>` : ''}
   </nav>
   <div class="menu__foot">
     <a class="btn btn--gold" href="${b}book/"><span class="ember" aria-hidden="true"></span>Book a reading</a>
@@ -48,11 +48,11 @@ function footer(b) {
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand"><img src="${b}assets/img/jp-mark-192.png" alt="JP, the mark of Dr Jeetu Pathak" width="64" height="64"><p>Perspective, not prediction. When you are ready to understand your life instead of fearing it, I am here.</p></div>
-      <div><h4>Begin</h4><ul><li><a href="${b}book/">Book a reading</a></li><li><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Ask a question first</a></li><li><a href="${b}readings/">Readings and prices</a></li><li><a href="${b}life-book/">The Life Book</a></li><li><a href="${b}readings/#questions">Questions people ask</a></li></ul></div>
+      <div><h4>Begin</h4><ul><li><a href="${b}book/">Book a reading</a></li><li><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Ask a question first</a></li><li><a href="${b}readings/">Readings and prices</a></li>${SITE.lifeBook ? `<li><a href="${b}life-book/">The Life Book</a></li>` : ''}<li><a href="${b}readings/#questions">Questions people ask</a></li></ul></div>
       <div><h4>Read and reach</h4><ul><li><a href="${b}journey/">My Journey</a></li><li><a href="${b}books/">Books</a></li><li><a href="${b}reflections/">Reflections</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><a href="tel:${SITE.phone.replace(/\s/g, '')}">${SITE.phone}</a></li></ul></div>
     </div>
     <nav class="foot__social" aria-label="Elsewhere">${soc}</nav>
-    <div class="foot__base"><span>© <span data-year></span> Dr Jeetu Pathak</span><span class="tonight"><canvas aria-hidden="true"></canvas><span></span></span></div>
+    <div class="foot__base"><span>© <span data-year></span> Dr Jeetu Pathak</span><span class="foot__legal"><a href="${b}privacy-policy/">Privacy</a><a href="${b}terms-condition/">Terms</a></span><span class="tonight"><canvas aria-hidden="true"></canvas><span></span></span></div>
   </div>
 </footer>`;
 }
@@ -63,18 +63,25 @@ const parts = b => ({
   ring: `<div class="ring" aria-hidden="true"><div class="ring__glow"></div><svg viewBox="0 0 140 140"><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__fill" cx="70" cy="70" r="58" pathLength="1" transform="rotate(-90 70 70)"/></svg></div>`,
 });
 
-export function page({ meta, body, depth }) {
+const abs = p => `${SITE.url}/${p.replace(/index\.html$/, '')}`;
+// Google's visitor statistics, the same tag the old site used. It only counts on the real address, not on copies.
+const tag = SITE.googleTag ? `<script>if (location.hostname.replace('www.', '') === '${new URL(SITE.url).hostname}') { window.dataLayer = []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', '${SITE.googleTag}'); document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=${SITE.googleTag}' })); }</script>` : '';
+const listed = [];
+export function page({ meta, body, depth, out }) {
+  if (!SITE.lifeBook) body = body.replace(/<!--lifebook-->[\s\S]*?<!--\/lifebook-->/g, '');
+  body = body.replace(/<!--\/?lifebook-->/g, '');
+  if (!meta.noindex) listed.push(out);
   const b = '../'.repeat(depth), P = parts(b);
-  const og = meta.image ? `${b}${meta.image}` : `${b}assets/img/jp-mark.png`;
-  const fill = s => s.replace(/\{\{r\.(\w+)\.(\w+)\}\}/g, (m, k, f) => { const v = SITE.readings?.[k]?.[f]; if (v === undefined) throw new Error('no reading field ' + m); return esc(v); }).replace(/\{\{b\}\}/g, b).replace(/\{\{wa-icon\}\}/g, WA_ICON).replace(/\{\{email\}\}/g, SITE.email).replace(/\{\{phone\}\}/g, `<span class="nw">${SITE.phone}</span>`).replace(/\{\{tel\}\}/g, SITE.phone.replace(/\s/g, ''));
+  const og = `${SITE.url}/${meta.image || 'assets/img/jp-mark.png'}`;
+  const fill = s => s.replace(/\{\{r\.(\w+)\.(\w+)\}\}/g, (m, k, f) => { const v = SITE.readings?.[k]?.[f]; if (v === undefined) throw new Error('no reading field ' + m); return esc(v); }).replace(/\{\{b\}\}/g, b).replace(/\{\{wa-icon\}\}/g, WA_ICON).replace(/\{\{calendar\}\}/g, SITE.calendar).replace(/\{\{email\}\}/g, SITE.email).replace(/\{\{phone\}\}/g, `<span class="nw">${SITE.phone}</span>`).replace(/\{\{tel\}\}/g, SITE.phone.replace(/\s/g, ''));
   return `<!doctype html>
 <html lang="en" class="no-js">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${meta.base ? `\n<base href="${meta.base}">` : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.desc)}">
-<meta name="robots" content="noindex">
+${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(out)}">\n<meta property="og:url" content="${abs(out)}">\n<meta property="og:type" content="website">`}
 <meta name="theme-color" content="${meta.theme || '#05070c'}">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.desc)}">
@@ -90,6 +97,7 @@ ${meta.css ? `<link rel="stylesheet" href="${b}assets/css/${meta.css}.css">
 ` : ''}${meta.sky === false ? '' : `<link rel="modulepreload" href="${b}journey/js/sky.js">
 <link rel="modulepreload" href="${b}journey/js/formations.js">`}
 <script>(function(d){d.className='js';${meta.gate ? "try{if(sessionStorage.getItem('jp:lamp')!=='1')d.classList.add('is-gate')}catch(e){}" : ''}})(document.documentElement);</script>
+${tag}
 </head>
 <body data-page="${meta.nav}"${meta.body ? ' ' + meta.body : ''}>
 <a class="skip" href="#main">Skip to the words</a>
@@ -108,7 +116,7 @@ ${P.leave}
 }
 
 // ---- the readings, for the scripts too
-fs.writeFileSync(path.join(ROOT, 'assets', 'js', 'data.js'), `// Written by _build/build.mjs from _build/site.json. Edit that file, not this one.\nexport const SITE = ${JSON.stringify({ wa: SITE.wa, phone: SITE.phone, email: SITE.email }, null, 2)};\nexport const READINGS = ${JSON.stringify(SITE.readings, null, 2)};\n`);
+fs.writeFileSync(path.join(ROOT, 'assets', 'js', 'data.js'), `// Written by _build/build.mjs from _build/site.json. Edit that file, not this one.\nexport const SITE = ${JSON.stringify({ wa: SITE.wa, phone: SITE.phone, email: SITE.email, calendar: SITE.calendar }, null, 2)};\nexport const READINGS = ${JSON.stringify(SITE.readings, null, 2)};\n`);
 
 // ---- her reflections, from _build/posts/*.json (written by import-posts.mjs), newest first
 const POSTS = path.join(ROOT, '_build', 'posts');
@@ -141,10 +149,11 @@ for (const f of fs.readdirSync(SRC).filter(f => f.endsWith('.html'))) {
   const m = raw.match(/^<!--(\{[\s\S]*?\})-->\s*/);
   if (!m) { console.warn('no meta in', f); continue; }
   const meta = JSON.parse(m[1]), slug = f.replace(/\.html$/, '');
+  if (slug === 'life-book' && !SITE.lifeBook) { fs.rmSync(path.join(ROOT, 'life-book'), { recursive: true, force: true }); continue; }
   const out = meta.out || OUT[slug] || `${slug}/index.html`;
   const depth = out.split('/').length - 1;
   fs.mkdirSync(path.dirname(path.join(ROOT, out)), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, out), page({ meta, body: raw.slice(m[0].length).replace('{{posts}}', CARDS).replace('{{letters}}', LETTERS), depth }));
+  fs.writeFileSync(path.join(ROOT, out), page({ meta, body: raw.slice(m[0].length).replace('{{posts}}', CARDS).replace('{{letters}}', LETTERS), depth, out }));
   n++;
 }
 // ---- one page for each reflection
@@ -170,7 +179,43 @@ posts.forEach((p, i) => {
   <div class="cards">${next.map(card).join('\n')}</div>
 </div></section>`;
   fs.mkdirSync(path.join(ROOT, 'reflections', p.slug), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'reflections', p.slug, 'index.html'), page({ meta: { title: `${title} · Dr Jeetu Pathak`, desc: p.desc, nav: 'reflections', js: 'page' }, body, depth: 2 }));
+  fs.writeFileSync(path.join(ROOT, 'reflections', p.slug, 'index.html'), page({ meta: { title: `${title} · Dr Jeetu Pathak`, desc: p.desc, nav: 'reflections', js: 'page' }, body, depth: 2, out: `reflections/${p.slug}/index.html` }));
   n++;
 });
+
+// ---- old addresses: a small page at each one that leads on (works on any host), and the same list as real 301s for Hostinger
+for (const [from, to] of Object.entries(SITE.moved || {})) {
+  const up = '../'.repeat(from.split('/').length), go = up + to;
+  fs.mkdirSync(path.join(ROOT, from), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, from, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dr Jeetu Pathak</title><link rel="canonical" href="${SITE.url}/${to.replace(/#.*/, '')}">
+<meta http-equiv="refresh" content="0; url=${go}">
+<style>html{background:#05070c}</style></head>
+<body><script>location.replace('${go}'${to.includes('#') ? '' : ' + location.hash'});</script><a href="${go}">Continue</a></body></html>
+`);
+}
+fs.writeFileSync(path.join(ROOT, '.htaccess'), `# Written by _build/build.mjs. For Hostinger (Apache/LiteSpeed); GitHub Pages ignores it.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType audio/aac .aac
+AddType text/javascript .js
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^(\\.git|_build|_lab|_local)(/|$) - [R=404,L]
+${Object.entries(SITE.moved || {}).map(([from, to]) => `RewriteRule ^${from}/?$ /${to} [L,R=301${to.includes('#') ? ',NE' : ''}]`).join('\n')}
+</IfModule>
+`);
+
+// ---- for search engines
+{ // the journey page is written by hand; only the Google tag between the two marks is filled in
+  const f = new URL('../journey/index.html', import.meta.url), h = fs.readFileSync(f, 'utf8'), n = h.replace(/<!--google-->[\s\S]*?<!--\/google-->/, () => `<!--google-->${tag}<!--/google-->`);
+  if (n !== h) fs.writeFileSync(f, n);
+}
+listed.push('journey/index.html'); // written by hand, not by this file
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(o => `<url><loc>${abs(o)}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nDisallow: /_build/\nDisallow: /_lab/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log('built', n, 'pages');

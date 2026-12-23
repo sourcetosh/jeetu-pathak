@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book a reading · Dr Jeetu Pathak</title>
-<meta name="description" content="Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, and your message is written for you, ready to send on WhatsApp or by email.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, choose a time from the calendar, and send your birth details on WhatsApp or by email.">
+<link rel="canonical" href="https://drjeetupathak.com/book/">
+<meta property="og:url" content="https://drjeetupathak.com/book/">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#05070c">
 <meta property="og:title" content="Book a reading · Dr Jeetu Pathak">
-<meta property="og:description" content="Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, and your message is written for you, ready to send on WhatsApp or by email.">
-<meta property="og:image" content="../assets/img/jp-mark.png">
+<meta property="og:description" content="Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, choose a time from the calendar, and send your birth details on WhatsApp or by email.">
+<meta property="og:image" content="https://drjeetupathak.com/assets/img/jp-mark.png">
 <link rel="icon" href="../assets/img/jp-mark-96.png">
 <link rel="apple-touch-icon" href="../assets/img/jp-mark-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +21,7 @@
 <link rel="modulepreload" href="../journey/js/sky.js">
 <link rel="modulepreload" href="../journey/js/formations.js">
 <script>(function(d){d.className='js';})(document.documentElement);</script>
+<script>if (location.hostname.replace('www.', '') === 'drjeetupathak.com') { window.dataLayer = []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', 'GT-W6JT9MDQ'); document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=GT-W6JT9MDQ' })); }</script>
 </head>
 <body data-page="book">
 <a class="skip" href="#main">Skip to the words</a>
@@ -40,7 +43,7 @@
     <a href="../readings/"><small>02</small>Readings</a>
     <a href="../books/"><small>03</small>Books</a>
     <a href="../reflections/"><small>04</small>Reflections</a>
-    <a href="../life-book/"><small>05</small>The Life Book</a>
+    
   </nav>
   <div class="menu__foot">
     <a class="btn btn--gold" href="../book/"><span class="ember" aria-hidden="true"></span>Book a reading</a>
@@ -56,12 +59,12 @@
   </div>
   <div class="slide__stage" data-stage aria-hidden="true"></div>
   <div class="slide__foot">
-    <p class="hero__sub" data-rise style="--d:2">Five short questions. Your message is written for you and opens in WhatsApp or your email, ready to send. Nothing is stored on this site.</p>
+    <p class="hero__sub" data-rise style="--d:2">Five short questions, then you choose a time from my calendar. If you would rather write first, your message is ready for WhatsApp or email. Nothing is stored on this site.</p>
     <div class="btns" data-rise style="--d:3">
       <button class="btn btn--gold" type="button" data-next><span class="ember" aria-hidden="true"></span>Begin</button>
-      <a class="btn btn--ghost only-wide" href="#" data-wa="Namaste Dr Pathak, I have a question before I book."><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Just ask a question</a>
+      <a class="btn btn--ghost only-wide" href="https://calendly.com/thejeetupathak/30min" data-cal>See my open times</a>
     </div>
-    <p class="only-phone hero__ask"><a class="link" href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Or just ask a question <span class="arr" aria-hidden="true">→</span></a></p>
+    <p class="only-phone hero__ask"><a class="link" href="https://calendly.com/thejeetupathak/30min" data-cal>Or see my open times <span class="arr" aria-hidden="true">→</span></a></p>
     <div class="lightme lightme--quiet unlit-only" aria-live="polite"><p class="lightme__ask" data-ask>Press and hold to light it</p><button class="lightme__key" type="button" data-lightkey>Hold Space or Enter to light the lamp</button></div>
   </div>
 </section>
@@ -112,15 +115,18 @@
           <label class="field"><span>A few lines are enough <i>(optional)</i></span><textarea name="q" rows="5" placeholder="You can tell me more when we meet."></textarea></label>
         </div>
         <div class="step" data-step hidden>
-          <p class="step__q">Your message <em>is ready.</em></p>
+          <p class="step__q" data-now>Now choose <em>a time.</em></p>
+          <p class="calnote unbooked">A 30-minute call on Google Meet, from my calendar. Then you send me the message below, so I can prepare your chart.<span data-long hidden> This reading needs longer than 30 minutes; we agree the rest together.</span></p>
+          <p class="calnote booked">Now send me this message, so I can prepare your chart.</p>
           <pre class="preview" data-preview aria-live="polite"></pre>
           <div class="compose__send">
-            <button class="btn btn--gold" type="submit" data-send="wa"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Send on WhatsApp</button>
-            <a class="link" href="#" data-send="mail">Or send it by email <span class="arr" aria-hidden="true">→</span></a>
+            <button class="btn btn--gold unbooked" type="submit">Choose a time</button>
+            <a class="btn btn--ghost" href="#" data-send="wa"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="unbooked">Write first</span><span class="booked">Send on WhatsApp</span></a>
+            <a class="link" href="#" data-send="mail">By email <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <p class="compose__note">It goes from your own WhatsApp or email to <span class="nw">+91 70224 67381</span> / connect@drjeetupathak.com, and nowhere else.</p>
+          <p class="compose__note">Your message goes from your own WhatsApp or email to <span class="nw">+91 70224 67381</span> / connect@drjeetupathak.com, and nowhere else. The calendar is on Calendly, which is given only your name and the reading you chose.</p>
           <div class="sent" hidden role="status">
-            <p class="sent__h"><span class="ember" aria-hidden="true"></span>Press send, and I will reply personally to agree a time.</p>
+            <p class="sent__h"><span class="ember" aria-hidden="true"></span><span class="sent__t">Press send, and I will reply personally to agree a time.</span></p>
             <button class="btn btn--ghost btn--sm" type="button" data-copy>Copy my message</button>
           </div>
         </div>
@@ -137,18 +143,18 @@
 <section class="slide" data-scene="night" data-title="What happens next" id="next">
   <div class="slide__head">
     <p class="eyebrow" data-rise>What happens next</p>
-    <h2 class="h2" data-rise style="--d:1">From your message <em>to our meeting.</em></h2>
+    <h2 class="h2" data-rise style="--d:1">From your booking <em>to our meeting.</em></h2>
   </div>
   <div class="slide__body">
     <ol class="steps steps--four">
-      <li data-rise><i>1</i><h3>I reply</h3><p>Personally, to suggest the reading that fits if you are unsure, and to agree a time.</p></li>
+      <li data-rise><i>1</i><h3>You choose a time</h3><p>From my calendar, for a call on Google Meet. Or write first, and I will help you find the reading that fits.</p></li>
       <li data-rise style="--d:1"><i>2</i><h3>You confirm</h3><p>UPI or bank transfer details are shared once the session is booked.</p></li>
       <li data-rise style="--d:2"><i>3</i><h3>Your chart arrives</h3><p>A written summary of your chart reaches you 24 hours before we meet.</p></li>
       <li data-rise style="--d:3"><i>4</i><h3>We meet</h3><p>Online, unhurried. A short follow-up call 20 to 45 days later.</p></li>
     </ol>
   </div>
   <div class="slide__foot">
-    <p class="small" data-rise style="--d:4">Reschedule at no charge with at least 72 hours’ notice. Fees aren’t refundable once a session has taken place. Everything you share stays between us.</p>
+    <p class="small" data-rise style="--d:4">Reschedule at no charge with at least 24 hours’ notice. Fees aren’t refundable once a session has taken place. Everything you share stays between us.</p>
   </div>
 </section>
 
@@ -160,7 +166,7 @@
   </div>
   <div class="slide__stage" data-stage aria-hidden="true"></div>
   <div class="slide__foot">
-    <p class="reach" data-rise style="--d:3"><a href="#" data-wa>WhatsApp <span class="nw">+91 70224 67381</span></a><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a><a href="tel:+917022467381">Call <span class="nw">+91 70224 67381</span></a></p>
+    <p class="reach" data-rise style="--d:3"><a href="https://calendly.com/thejeetupathak/30min" data-cal>See my open times</a><a href="#" data-wa>WhatsApp <span class="nw">+91 70224 67381</span></a><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a><a href="tel:+917022467381">Call <span class="nw">+91 70224 67381</span></a></p>
   </div>
 </section>
 </main>
@@ -168,11 +174,11 @@
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand"><img src="../assets/img/jp-mark-192.png" alt="JP, the mark of Dr Jeetu Pathak" width="64" height="64"><p>Perspective, not prediction. When you are ready to understand your life instead of fearing it, I am here.</p></div>
-      <div><h4>Begin</h4><ul><li><a href="../book/">Book a reading</a></li><li><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Ask a question first</a></li><li><a href="../readings/">Readings and prices</a></li><li><a href="../life-book/">The Life Book</a></li><li><a href="../readings/#questions">Questions people ask</a></li></ul></div>
+      <div><h4>Begin</h4><ul><li><a href="../book/">Book a reading</a></li><li><a href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Ask a question first</a></li><li><a href="../readings/">Readings and prices</a></li><li><a href="../readings/#questions">Questions people ask</a></li></ul></div>
       <div><h4>Read and reach</h4><ul><li><a href="../journey/">My Journey</a></li><li><a href="../books/">Books</a></li><li><a href="../reflections/">Reflections</a></li><li><a href="mailto:connect@drjeetupathak.com">connect@drjeetupathak.com</a></li><li><a href="tel:+917022467381">+91 70224 67381</a></li></ul></div>
     </div>
     <nav class="foot__social" aria-label="Elsewhere"><a href="https://www.instagram.com/dr.jeetupathak/" data-leave-name="Instagram">Instagram</a><a href="https://www.youtube.com/channel/UCjB1LDwxznxpurfcK4Yg0Yg" data-leave-name="YouTube">YouTube</a><a href="https://www.linkedin.com/in/drjeetupathak/" data-leave-name="LinkedIn">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61597322224159" data-leave-name="Facebook">Facebook</a><a href="https://x.com/drjeetupathak" data-leave-name="X">X</a></nav>
-    <div class="foot__base"><span>© <span data-year></span> Dr Jeetu Pathak</span><span class="tonight"><canvas aria-hidden="true"></canvas><span></span></span></div>
+    <div class="foot__base"><span>© <span data-year></span> Dr Jeetu Pathak</span><span class="foot__legal"><a href="../privacy-policy/">Privacy</a><a href="../terms-condition/">Terms</a></span><span class="tonight"><canvas aria-hidden="true"></canvas><span></span></span></div>
   </div>
 </footer>
 <div class="leave" role="dialog" aria-modal="true" aria-labelledby="leave-h"><div class="leave__card"><img src="../assets/img/jp-mark-96.png" alt="" width="46" height="46"><h2 id="leave-h">You are leaving for <span data-leave-to></span></h2><p>This opens <span data-leave-host></span> in a new tab. This site will stay open here.</p><div class="btns"><a class="btn btn--gold" data-leave-go href="#" target="_blank" rel="noopener">Continue</a><button class="btn btn--ghost" type="button" data-leave-stay>Stay here</button></div></div></div>
