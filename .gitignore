@@ -2,3 +2,11 @@ _local/
 serve.mjs
 audio/dhruva.aac
 .claude/
+
+# people's charts, readings and finished books stay on this computer
+lifebook-pages/data/
+lifebook-pages/out/
+lifebook-pages/img/cover.jpg
+lifebook-covers/chart.local.js
+lifebook-covers/premium.*
+lifebook-covers/*.png

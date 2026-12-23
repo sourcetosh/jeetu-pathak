@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Noto+Serif+Devanagari:wght@300;400&display=block">
+<link rel="stylesheet" href="css/book.css"><link rel="stylesheet" href="css/design.css">
+<style>@media print { #log { display: none !important; } }</style>
+</head>
+<body>
+<main id="book"></main>
+<pre id="log" hidden></pre>
+<script>
+  // anything that goes wrong is written into #log so a headless build can read it back
+  const LOG = document.getElementById('log');
+  const note = m => { LOG.hidden = false; LOG.textContent += m + '\n'; };
+  addEventListener('error', e => note('ERROR ' + (e.message || e.type) + ' ' + (e.filename || '') + ':' + (e.lineno || '')));
+  addEventListener('unhandledrejection', e => note('ERROR ' + (e.reason && e.reason.stack || e.reason)));
+</script>
+<script type="module" src="js/book.js"></script>
+</body>
+</html>

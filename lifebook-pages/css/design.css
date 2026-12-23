@@ -1,0 +1,78 @@
+/* The page design: an ivory leaf in a crimson and gold border.  Crimson for headings, gold for ornament and line, warm brown ink for reading.
+   Loaded after book.css, which holds the measurements; the ornament itself is made by tools/patrika.py. */
+:root { --gold: 176, 122, 34; --cream: 60, 26, 16; --bright: #A3131B; --g: #865609; --c: #8C1018; --ink: #3A1C12; --body: #472A1D; --dim: #7A5C42; --rule: rgba(176, 122, 34, .7); --hair: rgba(176, 122, 34, .3); --tint: #FBEBC2; --panel: url(../img/patrika/panel.jpg); }
+.page { background: #FAF1DD url(../img/patrika/page.jpg) center / 100% 100% no-repeat; }
+.page.cover { background: #7a0c16; }
+.page b { color: var(--ink); }
+.win, .sky, .struck, .tail { position: absolute; display: block; }
+.sky { left: 0; top: 0; width: 595.5pt; height: 842.25pt; }
+.stars .ln { fill: none; stroke: #F3CF85; stroke-width: .45; opacity: .62; } .stars .halo { fill: url(#glow); } .stars .ray { fill: #F8DB98; } .stars .core { fill: #FFFBEE; }
+
+/* head and foot */
+.rh::after { content: ''; position: absolute; left: 0; right: 0; top: 15.4pt; border-top: .5pt solid var(--rule); }
+.rh b { color: #8C1018; } .rh span { color: #865609; font-size: 9pt; font-weight: 400; }
+.rf { justify-content: center; top: 800pt; font-size: 0; color: transparent; }
+.rf .folio { font: 400 10.5pt/12pt var(--serif); letter-spacing: 0; color: #8C1018; font-variant-numeric: lining-nums; }
+
+/* chapter opening: the title in its jewelled panel */
+.chead { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 122pt; margin: -38.6pt 0 15pt; padding: 0 0 2pt; border: 0; text-align: center; background: url(../img/patrika/head.jpg) center / 100% 100% no-repeat; }
+.chead .kicker, .dv .kicker { justify-content: center; gap: 9pt; color: #865609; font-weight: 600; }
+.chead h1, .ohead h1, .graha h1 { color: #8C1018; }
+.chead h1 { font-size: 31pt; line-height: 33pt; margin-top: 5pt; } .chead.long h1 { font-size: 27.5pt; line-height: 31pt; }
+.chead .dek { font-size: 11pt; line-height: 14pt; color: #6A3F22; margin-top: 3pt; }
+.dek.lead { max-width: 430pt; margin: 0 auto 13pt; text-align: center; color: var(--body); text-wrap: balance; }
+.kicker { color: #865609; font-weight: 600; } .kicker span[lang] { color: #8C1018; font-size: 9.6pt; font-weight: 400; }
+.lab { font-weight: 600; } .h4 { font-weight: 600; font-size: 5.5pt; letter-spacing: .19em; }
+
+/* reading text */
+.ini { float: left; width: 37pt; height: 37pt; margin: 1.6pt 7pt 0 0; background: url(../img/patrika/initial.jpg) center / 100% 100% no-repeat; font: 400 25pt/36.4pt var(--disp); color: #FBE3A6; text-align: center; text-indent: 0; }
+.flow { column-rule-color: rgba(176, 122, 34, .4); }
+.h2 { color: #8C1018; border-top: 0; padding: 0 0 12.6pt; margin: 15pt 0 7pt; font-size: 18pt; line-height: 19.5pt; background: url(../img/patrika/rule.png) left bottom / 235pt 11pt no-repeat; }
+.h2.long:not(.span) { font-size: 16.2pt; letter-spacing: -.012em; } .flow p.note.under { text-align: center; margin: -9pt 0 12pt; }
+.h2.span { text-align: center; padding-bottom: 15pt; background: url(../img/patrika/rule2.png) center bottom / 340pt 13pt no-repeat; }
+.h3 { color: #A5371A; font-size: 12.6pt; } .h4 { color: #865609; }
+p.li::before { background: #A3131B; border: .75pt solid #C8922F; width: 4pt; height: 4pt; top: 4.1pt; left: .4pt; } p.li.ol::before { background: none; color: #8C1018; }
+.flow p.note { color: #7A5C42; }
+.callout, .verse, .care { border: 13pt solid transparent; border-image: var(--panel) 180 fill / 13pt; }
+.callout { padding: 1pt 5pt; margin: 10pt 0 13pt; } .page .callout p { color: #7A1018; }
+.verse { padding: 3pt 6pt; margin: 9pt 0 15pt; } .page .sloka p { color: #8C1018; font-weight: 400; } .page .gloss p { color: #57331F; } .page .gloss p.cite { color: #865609; }
+
+table.t[data-whole] { break-inside: avoid; }
+/* tables: a crimson head with a beaded foot, turmeric-washed rows, a double gold frame */
+table.t { border: .75pt solid #B07A22; outline: .45pt solid rgba(176, 122, 34, .75); outline-offset: 1.7pt; }
+table.t, table.t.span { width: calc(100% - 4.4pt); margin-left: 2.2pt; margin-right: 2.2pt; }
+table.t thead tr { background: url(../img/patrika/strip.jpg) left bottom / 493.5pt 3.4pt no-repeat, #8C1018; }
+table.t th { color: #FBE3A6; font-size: 5.3pt; font-weight: 500; letter-spacing: .13em; padding: 5pt 6pt 7.4pt; border: 0; vertical-align: middle; } table.t th + th { border-left: .5pt solid #8C1018; } table.t th b { color: inherit; }
+table.t td { padding-left: 6pt; padding-right: 6pt; border-bottom: .5pt solid rgba(176, 122, 34, .32); } table.t tbody tr:nth-child(even) td { background: rgba(240, 190, 90, .17); } table.t tr:last-child td { border-bottom: 0; }
+table.t td:first-child { color: #7A1018; } table.t th:last-child, table.t td:last-child { padding-right: 6pt; }
+table.t.num td, table.t.num th, table.t.num td:last-child, table.t.num th:last-child { padding-left: 1.6pt; padding-right: 1.6pt; } table.t.num th { letter-spacing: .05em; font-size: 5.1pt; } table.t.num td:first-child, table.t.num th:first-child { padding-left: 4.4pt; }
+
+/* charts */
+svg.chart { background: #FFF3CF; } svg.chart .frame { stroke: #A3292A; stroke-width: .7; } svg.chart.big { background: none; } svg.chart.big .frame { stroke: #97161C; stroke-width: .8; }
+svg.chart:not(.big) { outline: .5pt solid #B07A22; outline-offset: 1.6pt; }
+svg.chart .hi { fill: rgba(200, 60, 30, .36); } svg.chart.big .hi { fill: rgba(200, 60, 30, .2); } svg.chart .sg, svg.chart text { fill: #9C7630; } svg.chart text.on { fill: #8C1018; } svg.chart .pl { fill: #4A1410; } svg.chart .rx { fill: #A3131B; } svg.chart .bn, svg.chart .lv { fill: #8C1018; } svg.chart .bn.low { fill: #A37A55; } svg.chart .lz { fill: rgba(140, 16, 24, .17); } svg.loshu .sg { fill: #A9803A; }
+.struck svg.chart .pl { fill: #FFEDC6; } .struck svg.chart .rx { fill: #F6C870; } .struck svg.chart .sg { fill: #E3B260; }
+.varga { border-top: 0; padding-top: 0; } .varga h2 { color: #3A1C12; } .varga h2 span { color: #8C1018; font-size: 27pt; }
+
+/* pictures and what stands under them */
+.pcap b { color: #FFEBC4; font-size: 5.6pt; line-height: 6.8pt; letter-spacing: .15em; } .pcap i { color: #FAD9A4; font-size: 9pt; line-height: 11pt; }
+.ohead { border-bottom: 0; padding-bottom: 15pt; margin-bottom: 11pt; background: url(../img/patrika/rule3.png) left bottom / 493.5pt 11pt no-repeat; } .ohead h1 { font-size: 27pt; line-height: 27.5pt; } .oside .notes i { color: #7A5C42; font-size: 8.2pt; }
+.graha h1 { font-size: 27pt; line-height: 27.5pt; margin-top: 7pt; }
+.graha .prose { min-height: 43pt; } .graha .prose::after { content: ''; display: block; clear: left; } .points { border-top: 0; margin-top: 9pt; } .points div { border-bottom-color: var(--hair); } .points dt, .facts dt { color: #865609; font-size: 5.3pt; font-weight: 600; letter-spacing: .13em; } .facts div { grid-template-columns: 61pt 1fr; }
+.strength .val { color: #8C1018; } .facts { border-top-color: #B07A22; } .vargas { border-top-color: #B07A22; } .vargas .lab i { font-size: 7.4pt; }
+.vg { background: #FFF9EA; border: .6pt solid rgba(176, 122, 34, .55); border-radius: 0; } .vg .sym { color: #5A2418; } .vg.same { background: #FBE3A6; }
+.vg.strong, .vg.strong.same { background: #8C1018; border-color: #C8922F; box-shadow: inset 0 0 0 1.2pt #8C1018, inset 0 0 0 1.7pt #D9AC55; } .vg.strong .sym, .vg.strong em, .vg.strong b { color: #FBE3A6; } .vg.weak { border: .75pt dashed #8C1018; }
+.care { padding: 0 3pt; margin-top: 11pt; column-gap: 18pt; } .care span[lang] { color: #8C1018; font-weight: 400; }
+.tail { width: 190pt; height: 54pt; left: 151.75pt; }
+
+/* title page, contents, sections, closing */
+.titlep { background: url(../img/patrika/title.jpg) 51pt 40pt / 493.5pt 758pt no-repeat, #FAF1DD url(../img/patrika/page.jpg) center / 100% 100% no-repeat; }
+.tp { top: 92pt; } .tp .om { font-weight: 400; color: #8C1018; } .tp .inv { font-weight: 400; color: #865609; } .tp h1 { margin-top: 20pt; } .tp .name { margin-top: 26pt; } .tp .fig { margin-top: 24pt; } .tp .logo { margin-top: 22pt; } .tp .by { margin-top: 7pt; } .tp .date { margin-top: 9pt; }
+.tp h1 + .sub { padding-bottom: 22pt; background: url(../img/patrika/rule2.png) center bottom / 340pt 13pt no-repeat; } .tp .cap, .tp .date { color: #7A5C42; }
+.contents .chead { height: 92pt; margin-bottom: 11pt; background-image: url(../img/patrika/index.jpg); } .contents .chead h1 { font-size: 27pt; line-height: 29pt; margin-top: 3pt; }
+.tsec { border-bottom: 0; padding-bottom: 12pt; background: url(../img/patrika/rule3.png) left bottom / 493.5pt 11pt no-repeat; } .tsec:not(:first-child) { margin-top: 11pt; } .tsec b, .tsec i { color: #8C1018; }
+.trow { padding: 4.4pt 0 4.7pt; border-bottom-color: var(--hair); } .trow .tt { color: #3A1C12; } .trow .num, .trow .pg { color: #8C1018; } .trow small { color: #7A5C42; }
+.dv { top: 619pt; padding-bottom: 12pt; } .dv .deva { font-weight: 400; color: #865609; margin-top: 7pt; font-size: 18pt; line-height: 29pt; } .dv h1 { margin-top: 0; } .dv .dek { margin-top: 2pt; color: #6A3F22; }
+.closing { background: url(../img/patrika/title.jpg) 51pt 40pt / 493.5pt 758pt no-repeat, #FAF1DD url(../img/patrika/page.jpg) center / 100% 100% no-repeat; }
+.closing .col .h3 { color: #8C1018; } .closing .col .callout { border: 13pt solid transparent; border-image: var(--panel) 180 fill / 13pt; padding: 7pt 12pt; margin-top: 0; }
+.closing.letter .col { top: 128pt; bottom: 76pt; padding-bottom: 0; } .closing.letter .col .h3:first-child { text-align: center; padding-bottom: 20pt; background: url(../img/patrika/rule2.png) center bottom / 340pt 13pt no-repeat; }

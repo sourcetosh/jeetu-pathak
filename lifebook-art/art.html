@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Life Book plate</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1270px;height:678px}#log{position:fixed;left:0;top:0;margin:0;font:11px monospace;color:#f66;white-space:pre-wrap;max-width:1200px}#log:not(.err){display:none}</style></head>
+<body><canvas id="c"></canvas><pre id="log"></pre>
+<script>
+  // anything that goes wrong is written where a screenshot or a DOM dump can show it
+  const say = m => { const l = document.getElementById('log'); l.classList.add('err'); l.textContent += 'ERROR ' + m + '\n'; document.title = 'error'; };
+  addEventListener('error', e => say((e.message || e.type) + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno : '')));
+  addEventListener('unhandledrejection', e => say(String(e.reason && e.reason.stack || e.reason)));
+  const ce = console.error; console.error = (...a) => { say(a.map(String).join(' ').slice(0, 1500)); ce(...a); };
+</script>
+<script type="module" src="art.js"></script></body></html>
