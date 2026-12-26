@@ -1,7 +1,7 @@
 // Music: "Little Light", a soft felt-piano waltz (or "Dhruva", a Yaman alap), rendered once offline
 // (_local/music/piano.mjs, compose.mjs) so the phone only plays a file and nothing competes with the sky for time.
 // Two audio elements take turns and crossfade at the loop, so it never stops; one gain fades it all.
-export function createSound({ src = 'audio/piano.aac', xfade = 5, level = .9 } = {}) {
+export function createSound({ src = new URL('../audio/piano.aac', import.meta.url).href, xfade = 5, level = .9 } = {}) {
   let ac = null, master = null, on = true, cur = 0, timer = 0, started = false;
   const els = [0, 1].map(() => { const a = new Audio(); a.preload = 'auto'; a.src = src; return { a, g: null }; });
 

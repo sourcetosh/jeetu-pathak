@@ -1,8 +1,10 @@
 // The booking composer: turns what you fill in into a message, and opens it in WhatsApp or your email, ready to
 // send. Nothing is stored or sent from this site. ?r=<reading> on the address picks the reading.
+// The last step is the calendar: first a time, then the message with the birth details.
 import { waLink, SITE } from './core.js';
 import { READINGS } from './data.js';
 import { TOPICS } from './finder.js';
+import { openCalendar } from './calendar.js';
 
 export function initCompose(scope = document) {
   const f = scope.querySelector('[data-compose]');
@@ -15,11 +17,13 @@ export function initCompose(scope = document) {
   const sync = () => { two.hidden = f.r.value !== 'two'; };
   f.addEventListener('change', sync); sync();
 
+  let booked = false;
   const val = n => (f.elements[n]?.value || '').trim();
   const nice = d => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
   function message() {
     const r = READINGS[f.r.value], L = ['Namaste Dr Pathak,', ''];
-    L.push(r ? `I would like to book ${f.r.value === 'guide' ? 'Spiritual Guidance (four sessions)' : r.name} (${r.price}).` : 'I would like to book a reading, and I am not sure which one fits.');
+    if (booked) L.push(r ? `I have booked a time with you, for ${r.name} (${r.price}).` : 'I have booked a time with you. I am not sure which reading fits.');
+    else L.push(r ? `I would like to book ${f.r.value === 'guide' ? 'Spiritual Guidance (four sessions)' : r.name} (${r.price}).` : 'I would like to book a reading, and I am not sure which one fits.');
     if (val('topic')) L.push(`It is about: ${val('topic').toLowerCase()}.`);
     L.push('');
     if (val('name')) L.push(`Name: ${val('name')}`);
@@ -31,6 +35,7 @@ export function initCompose(scope = document) {
   }
   function done() {
     sent.hidden = false;
+    sent.querySelector('.sent__t').textContent = booked ? 'Press send, and I will prepare your chart.' : 'Press send, and I will reply personally to agree a time.';
     window.__world?.flare?.();
     if (!steps.length) sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -48,7 +53,7 @@ export function initCompose(scope = document) {
     steps.forEach(s => { s.hidden = s !== L[at]; });
     back.hidden = at === 0; fwd.hidden = at === last;
     if (dots) { dots.replaceChildren(...L.map(() => document.createElement('i'))); dots.children[at].classList.add('on'); }
-    if (preview && at === last) preview.textContent = message();
+    if (preview && at === last) { preview.textContent = message(); f.querySelector('[data-long]').hidden = ['domain', 'unsure'].includes(f.r.value); }
     const first = L[at].querySelector('input:not([type=radio]):not([type=checkbox]), textarea');
     if (first && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
   }
@@ -62,7 +67,14 @@ export function initCompose(scope = document) {
     f.querySelectorAll('.pickr label').forEach(x => x.addEventListener('pointerup', () => { if (at === 0) setTimeout(() => show(1), 320); }));
     show(want ? 1 : 0);
   }
-  f.addEventListener('submit', e => { e.preventDefault(); if (steps.length && at < live().length - 1) { show(at + 1); return; } window.open(waLink(message()), '_blank', 'noopener'); done(); });
+  f.addEventListener('submit', e => { e.preventDefault(); if (steps.length && at < live().length - 1) { show(at + 1); return; } calendar(); });
+  function calendar() {
+    openCalendar({ name: val('name'), reading: READINGS[f.r.value]?.name || '', message, onBooked: () => {
+      booked = true; f.classList.add('is-booked'); preview.textContent = message();
+      f.querySelector('[data-now]').innerHTML = 'Your time <em>is booked.</em>';
+    } });
+  }
+  f.querySelector('[data-send=wa]').addEventListener('click', e => { e.preventDefault(); window.open(waLink(message()), '_blank', 'noopener'); done(); });
   f.querySelector('[data-send=mail]').addEventListener('click', e => {
     e.preventDefault();
     const r = READINGS[f.r.value];

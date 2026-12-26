@@ -1,4 +1,4 @@
-<!--{"title":"Book a reading · Dr Jeetu Pathak","desc":"Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, and your message is written for you, ready to send on WhatsApp or by email.","nav":"book","js":"page","lamp":true}-->
+<!--{"title":"Book a reading · Dr Jeetu Pathak","desc":"Book a Jyotish reading or spiritual guidance with Dr Jeetu Pathak. Answer five short questions, choose a time from the calendar, and send your birth details on WhatsApp or by email.","nav":"book","js":"page","lamp":true}-->
 <section class="slide slide--split slide--hero" data-scene="lamp" data-holdzone data-title="Book a reading" id="top">
   <div class="slide__head">
     <p class="eyebrow" data-rise>Book a reading</p>
@@ -6,12 +6,12 @@
   </div>
   <div class="slide__stage" data-stage aria-hidden="true"></div>
   <div class="slide__foot">
-    <p class="hero__sub" data-rise style="--d:2">Five short questions. Your message is written for you and opens in WhatsApp or your email, ready to send. Nothing is stored on this site.</p>
+    <p class="hero__sub" data-rise style="--d:2">Five short questions, then you choose a time from my calendar. If you would rather write first, your message is ready for WhatsApp or email. Nothing is stored on this site.</p>
     <div class="btns" data-rise style="--d:3">
       <button class="btn btn--gold" type="button" data-next><span class="ember" aria-hidden="true"></span>Begin</button>
-      <a class="btn btn--ghost only-wide" href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">{{wa-icon}}Just ask a question</a>
+      <a class="btn btn--ghost only-wide" href="{{calendar}}" data-cal>See my open times</a>
     </div>
-    <p class="only-phone hero__ask"><a class="link" href="#" data-wa="Namaste Dr Pathak, I have a question before I book.">Or just ask a question <span class="arr" aria-hidden="true">→</span></a></p>
+    <p class="only-phone hero__ask"><a class="link" href="{{calendar}}" data-cal>Or see my open times <span class="arr" aria-hidden="true">→</span></a></p>
     <div class="lightme lightme--quiet unlit-only" aria-live="polite"><p class="lightme__ask" data-ask>Press and hold to light it</p><button class="lightme__key" type="button" data-lightkey>Hold Space or Enter to light the lamp</button></div>
   </div>
 </section>
@@ -62,15 +62,18 @@
           <label class="field"><span>A few lines are enough <i>(optional)</i></span><textarea name="q" rows="5" placeholder="You can tell me more when we meet."></textarea></label>
         </div>
         <div class="step" data-step hidden>
-          <p class="step__q">Your message <em>is ready.</em></p>
+          <p class="step__q" data-now>Now choose <em>a time.</em></p>
+          <p class="calnote unbooked">A 30-minute call on Google Meet, from my calendar. Then you send me the message below, so I can prepare your chart.<span data-long hidden> This reading needs longer than 30 minutes; we agree the rest together.</span></p>
+          <p class="calnote booked">Now send me this message, so I can prepare your chart.</p>
           <pre class="preview" data-preview aria-live="polite"></pre>
           <div class="compose__send">
-            <button class="btn btn--gold" type="submit" data-send="wa">{{wa-icon}}Send on WhatsApp</button>
-            <a class="link" href="#" data-send="mail">Or send it by email <span class="arr" aria-hidden="true">→</span></a>
+            <button class="btn btn--gold unbooked" type="submit">Choose a time</button>
+            <a class="btn btn--ghost" href="#" data-send="wa">{{wa-icon}}<span class="unbooked">Write first</span><span class="booked">Send on WhatsApp</span></a>
+            <a class="link" href="#" data-send="mail">By email <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <p class="compose__note">It goes from your own WhatsApp or email to {{phone}} / {{email}}, and nowhere else.</p>
+          <p class="compose__note">Your message goes from your own WhatsApp or email to {{phone}} / {{email}}, and nowhere else. The calendar is on Calendly, which is given only your name and the reading you chose.</p>
           <div class="sent" hidden role="status">
-            <p class="sent__h"><span class="ember" aria-hidden="true"></span>Press send, and I will reply personally to agree a time.</p>
+            <p class="sent__h"><span class="ember" aria-hidden="true"></span><span class="sent__t">Press send, and I will reply personally to agree a time.</span></p>
             <button class="btn btn--ghost btn--sm" type="button" data-copy>Copy my message</button>
           </div>
         </div>
@@ -87,18 +90,18 @@
 <section class="slide" data-scene="night" data-title="What happens next" id="next">
   <div class="slide__head">
     <p class="eyebrow" data-rise>What happens next</p>
-    <h2 class="h2" data-rise style="--d:1">From your message <em>to our meeting.</em></h2>
+    <h2 class="h2" data-rise style="--d:1">From your booking <em>to our meeting.</em></h2>
   </div>
   <div class="slide__body">
     <ol class="steps steps--four">
-      <li data-rise><i>1</i><h3>I reply</h3><p>Personally, to suggest the reading that fits if you are unsure, and to agree a time.</p></li>
+      <li data-rise><i>1</i><h3>You choose a time</h3><p>From my calendar, for a call on Google Meet. Or write first, and I will help you find the reading that fits.</p></li>
       <li data-rise style="--d:1"><i>2</i><h3>You confirm</h3><p>UPI or bank transfer details are shared once the session is booked.</p></li>
       <li data-rise style="--d:2"><i>3</i><h3>Your chart arrives</h3><p>A written summary of your chart reaches you 24 hours before we meet.</p></li>
       <li data-rise style="--d:3"><i>4</i><h3>We meet</h3><p>Online, unhurried. A short follow-up call 20 to 45 days later.</p></li>
     </ol>
   </div>
   <div class="slide__foot">
-    <p class="small" data-rise style="--d:4">Reschedule at no charge with at least 72 hours’ notice. Fees aren’t refundable once a session has taken place. Everything you share stays between us.</p>
+    <p class="small" data-rise style="--d:4">Reschedule at no charge with at least 24 hours’ notice. Fees aren’t refundable once a session has taken place. Everything you share stays between us.</p>
   </div>
 </section>
 
@@ -110,6 +113,6 @@
   </div>
   <div class="slide__stage" data-stage aria-hidden="true"></div>
   <div class="slide__foot">
-    <p class="reach" data-rise style="--d:3"><a href="#" data-wa>WhatsApp {{phone}}</a><a href="mailto:{{email}}">{{email}}</a><a href="tel:{{tel}}">Call {{phone}}</a></p>
+    <p class="reach" data-rise style="--d:3"><a href="{{calendar}}" data-cal>See my open times</a><a href="#" data-wa>WhatsApp {{phone}}</a><a href="mailto:{{email}}">{{email}}</a><a href="tel:{{tel}}">Call {{phone}}</a></p>
   </div>
 </section>

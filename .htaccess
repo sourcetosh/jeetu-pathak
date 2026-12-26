@@ -1,0 +1,27 @@
+# Written by _build/build.mjs. For Hostinger (Apache/LiteSpeed); GitHub Pages ignores it.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType audio/aac .aac
+AddType text/javascript .js
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^(\.git|_build|_lab|_local)(/|$) - [R=404,L]
+RewriteRule ^contact/?$ /book/ [L,R=301]
+RewriteRule ^offerings/?$ /readings/ [L,R=301]
+RewriteRule ^offerings1/?$ /readings/ [L,R=301]
+RewriteRule ^fandq/?$ /readings/#questions [L,R=301,NE]
+RewriteRule ^my-journey/?$ /journey/ [L,R=301]
+RewriteRule ^what-grief-teaches-us-about-living/?$ /reflections/what-grief-teaches-us-about-living/ [L,R=301]
+RewriteRule ^understanding-karma-beyond-reward-and-punishment/?$ /reflections/understanding-karma-beyond-reward-and-punishment/ [L,R=301]
+RewriteRule ^the-spiritual-meaning-of-uncertainty/?$ /reflections/the-spiritual-meaning-of-uncertainty/ [L,R=301]
+RewriteRule ^what-jyotish-really-reveals/?$ /reflections/what-jyotish-really-reveals/ [L,R=301]
+RewriteRule ^what-is-jyotish-really-trying-to-teach-us-beyond-prediction/?$ /reflections/what-is-jyotish-really-trying-to-teach-us-beyond-prediction/ [L,R=301]
+RewriteRule ^yoga-vasishtha-and-the-nature-of-the-mind/?$ /reflections/yoga-vasishtha-and-the-nature-of-the-mind/ [L,R=301]
+RewriteRule ^category/self-inquiry/?$ /reflections/ [L,R=301]
+RewriteRule ^category/jyotish-living/?$ /reflections/ [L,R=301]
+RewriteRule ^tag/jyotish/?$ /reflections/ [L,R=301]
+</IfModule>

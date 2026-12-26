@@ -163,6 +163,7 @@ export function createWorld(opts = {}) {
   }
   addEventListener('scroll', () => { if (scrollQueued) return; scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; follow(); }); }, { passive: true });
   document.addEventListener('visibilitychange', () => sky.pause(document.hidden));
+  addEventListener('jp:rest', e => sky.pause(e.detail || document.hidden)); // the sky rests while the calendar is open over it
 
   let woke = false;
   function wake() { if (woke) return; woke = true; sky.wake(); }

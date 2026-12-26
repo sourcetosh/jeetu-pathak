@@ -1,5 +1,25 @@
 {
-  "_note": "One place for every price and reading. node _build/build.mjs writes assets/js/data.js from this and fills {{r.<key>.<field>}} in the pages. Prices are what /offerings/ on drjeetupathak.com shows visitors on 2026-12-19 (three price lists are live there; confirm with her).",
+  "_note": "One place for every price and reading. node _build/build.mjs writes assets/js/data.js from this and fills {{r.<key>.<field>}} in the pages. Prices were set on 2026-12-23; they are the new site's own, not those of the old /offerings/ page. lifeBook: false keeps the Life Book off the website; its page source stays in _build/pages. moved: old WordPress addresses and where they lead now.",
+  "url": "https://drjeetupathak.com",
+  "googleTag": "GT-W6JT9MDQ",
+  "calendar": "https://calendly.com/thejeetupathak/30min",
+  "lifeBook": false,
+  "moved": {
+    "contact": "book/",
+    "offerings": "readings/",
+    "offerings1": "readings/",
+    "fandq": "readings/#questions",
+    "my-journey": "journey/",
+    "what-grief-teaches-us-about-living": "reflections/what-grief-teaches-us-about-living/",
+    "understanding-karma-beyond-reward-and-punishment": "reflections/understanding-karma-beyond-reward-and-punishment/",
+    "the-spiritual-meaning-of-uncertainty": "reflections/the-spiritual-meaning-of-uncertainty/",
+    "what-jyotish-really-reveals": "reflections/what-jyotish-really-reveals/",
+    "what-is-jyotish-really-trying-to-teach-us-beyond-prediction": "reflections/what-is-jyotish-really-trying-to-teach-us-beyond-prediction/",
+    "yoga-vasishtha-and-the-nature-of-the-mind": "reflections/yoga-vasishtha-and-the-nature-of-the-mind/",
+    "category/self-inquiry": "reflections/",
+    "category/jyotish-living": "reflections/",
+    "tag/jyotish": "reflections/"
+  },
   "socials": [
     { "name": "Instagram", "url": "https://www.instagram.com/dr.jeetupathak/" },
     { "name": "YouTube", "url": "https://www.youtube.com/channel/UCjB1LDwxznxpurfcK4Yg0Yg" },

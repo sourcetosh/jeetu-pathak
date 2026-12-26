@@ -80,7 +80,7 @@ The visitor is the hero; she is the guide (StoryBrand). Every page ends in one c
 
 ### Home: "The lamp"
 1. **Arrival** (first visit per session, about 2.4 s, tap to skip). Stars gather into JP, then flow into the sky.
-2. **Hero, with the reframe that stops the scroll.** H1: *Your stars were never against you.* One line of who she is and what you leave with. Primary CTA plus a softer "ask a question first". The unlit star-diya sits beside it with "Light a lamp before we begin. Press and hold."
+2. **Hero, with the reframe that stops the scroll.** H1: *Your stars are never against you.* One line of who she is and what you leave with. Primary CTA plus a softer "ask a question first". The unlit star-diya sits beside it with "Light a lamp before we begin. Press and hold."
 3. **The fear, burned.** "Maybe you were told…": the common fears, each burnable. Then: *Fear is not guidance.* Her stance: no bad planets, no stones to buy, no verdicts.
 4. **Who is reading your chart.** Portrait in lamplight. Scientist to seeker, in four beats; numbers that prove it. Link: "Walk my whole journey" goes to /journey/.
 5. **What a reading gives you.** Specific outcomes: when to act, when to wait, when to let go; what this season is for; the pattern you keep repeating. The chart of light: choose your question and see how much light it needs, with the price.
